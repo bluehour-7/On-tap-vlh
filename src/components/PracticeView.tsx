@@ -12,9 +12,59 @@ import {
   X,
 } from 'lucide-react';
 import { CHAPTERS, QUESTIONS } from '../data/questions';
-import { AppSettings, PracticeFilter, ProgressData } from '../types';
+import { AppSettings, PracticeFilter, ProgressData, Question } from '../types';
 import { getDisplayOptions, matchesSearch, shuffleArray } from '../utils/quiz';
 import { QuestionCard } from './QuestionCard';
+import {
+  ShuffleActionType,
+  ShuffleConfirmModal,
+} from './ShuffleConfirmModal';
+
+function getPaletteTileMeta(
+  q: Question,
+  sessionAnswers: Record<number, number>,
+  progress: ProgressData,
+  freshHiddenIds: Record<number, boolean>
+): { cls: string; statusText: string } {
+  const chosen = sessionAnswers[q.id];
+  const hidePrior = Boolean(freshHiddenIds[q.id]);
+
+  if (chosen !== undefined && q.correctIndex !== null) {
+    return chosen === q.correctIndex
+      ? {
+          cls: 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
+          statusText: 'Đúng phiên này',
+        }
+      : {
+          cls: 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
+          statusText: 'Sai phiên này',
+        };
+  }
+
+  if (q.missingImage) {
+    return {
+      cls: 'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-300',
+      statusText: 'Thiếu hình gốc',
+    };
+  }
+
+  if (!hidePrior && progress.stats[q.id]?.attempts) {
+    return progress.wrongIds.includes(q.id)
+      ? {
+          cls: 'border-rose-200 bg-rose-50/70 text-rose-700 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-300',
+          statusText: 'Sai / cần ôn lại',
+        }
+      : {
+          cls: 'border-sky-200 bg-sky-50/70 text-sky-800 dark:border-sky-800 dark:bg-sky-950/30 dark:text-sky-300',
+          statusText: 'Đã làm trước đó',
+        };
+  }
+
+  return {
+    cls: 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700',
+    statusText: 'Chưa làm',
+  };
+}
 
 interface PracticeViewProps {
   progress: ProgressData;
@@ -34,6 +84,7 @@ interface PracticeViewProps {
   onResetWrongQuestions: (questionIds: number[]) => void;
   onToggleBookmark: (questionId: number) => void;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
+  onChapterChange?: (chapter: number | 'all') => void;
 }
 
 export const PracticeView: React.FC<PracticeViewProps> = ({
@@ -50,15 +101,23 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   onResetWrongQuestions,
   onToggleBookmark,
   onUpdateSettings,
+  onChapterChange,
 }) => {
   const [selectedChapter, setSelectedChapter] = useState<number | 'all'>(
     initialChapter
   );
   const [filter, setFilter] = useState<PracticeFilter>(initialFilter);
   const [searchQuery, setSearchQuery] = useState('');
-  const [shuffleSeed, setShuffleSeed] = useState(1);
+  // Independent seeds so shuffling A-D never alters question order (and vice versa)
+  const [questionSeed, setQuestionSeed] = useState(1);
+  const [optionSeed, setOptionSeed] = useState(1);
   const [currentIndex, setCurrentIndex] = useState(0);
+  // Keyed strictly by original question.id -> original option index (0..3)
   const [sessionAnswers, setSessionAnswers] = useState<Record<number, number>>(
+    {}
+  );
+  // Tracks question IDs whose prior historical colors are temporarily hidden after "làm mới"
+  const [freshHiddenIds, setFreshHiddenIds] = useState<Record<number, boolean>>(
     {}
   );
   const [showExpMap, setShowExpMap] = useState<Record<number, boolean>>({});
@@ -66,6 +125,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [viewLayout, setViewLayout] = useState<'single' | 'sheet'>('single');
   const [wrongRetryIds, setWrongRetryIds] = useState<number[] | null>(null);
   const [mobilePaletteOpen, setMobilePaletteOpen] = useState(false);
+  const [shuffleModalAction, setShuffleModalAction] =
+    useState<ShuffleActionType | null>(null);
+  const [pendingFocusQuestionId, setPendingFocusQuestionId] = useState<
+    number | null
+  >(null);
 
   const isRetryingWrong = wrongRetryIds !== null && filter === 'wrong' && !customQuestionIds;
 
@@ -88,6 +152,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setRevealedSheetIds((prev) => {
       const next = { ...prev };
       for (const id of uniqueIds) delete next[id];
+      return next;
+    });
+    setFreshHiddenIds((prev) => {
+      const next = { ...prev };
+      for (const id of uniqueIds) next[id] = true;
       return next;
     });
     setWrongRetryIds(uniqueIds);
@@ -154,7 +223,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     }
 
     if (progress.settings.shuffleQuestions) {
-      list = shuffleArray(list, shuffleSeed);
+      list = shuffleArray(list, questionSeed);
     }
 
     return list;
@@ -168,8 +237,20 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     progress.bookmarks,
     progress.stats,
     progress.settings.shuffleQuestions,
-    shuffleSeed,
+    questionSeed,
   ]);
+
+  // Keep user on the same question.id after "tráo & giữ kết quả cũ"
+  useEffect(() => {
+    if (pendingFocusQuestionId === null) return;
+    const nextIdx = filteredQuestions.findIndex(
+      (q) => q.id === pendingFocusQuestionId
+    );
+    if (nextIdx >= 0) {
+      setCurrentIndex(nextIdx);
+    }
+    setPendingFocusQuestionId(null);
+  }, [filteredQuestions, pendingFocusQuestionId]);
 
   const safeIndex =
     filteredQuestions.length === 0
@@ -182,9 +263,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     return getDisplayOptions(
       activeQuestion,
       progress.settings.shuffleOptions,
-      shuffleSeed
+      optionSeed
     );
-  }, [activeQuestion, progress.settings.shuffleOptions, shuffleSeed]);
+  }, [activeQuestion, progress.settings.shuffleOptions, optionSeed]);
 
   const handleSelectOption = (questionId: number, originalIndex: number) => {
     if (sessionAnswers[questionId] !== undefined) return;
@@ -192,6 +273,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     if (!question || question.correctIndex === null) return;
 
     setSessionAnswers((prev) => ({ ...prev, [questionId]: originalIndex }));
+    setFreshHiddenIds((prev) => {
+      if (!prev[questionId]) return prev;
+      const next = { ...prev };
+      delete next[questionId];
+      return next;
+    });
     const isCorrect = originalIndex === question.correctIndex;
     onRecordAnswer(
       questionId,
@@ -200,25 +287,96 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     );
   };
 
-  const handleShuffleNow = () => {
-    setShuffleSeed((s) => s + 1);
-    setSessionAnswers({});
-    setCurrentIndex(0);
-    if (!progress.settings.shuffleQuestions) {
-      onUpdateSettings({ shuffleQuestions: true });
+  const applyShuffleAction = (
+    action: ShuffleActionType,
+    resetSession: boolean
+  ) => {
+    const activeIdBefore = activeQuestion?.id ?? null;
+
+    if (action === 'shuffle-questions') {
+      setQuestionSeed((s) => s + 1);
+      if (!progress.settings.shuffleQuestions) {
+        onUpdateSettings({ shuffleQuestions: true });
+      }
+    } else if (action === 'reset-questions') {
+      setQuestionSeed(1);
+      if (progress.settings.shuffleQuestions) {
+        onUpdateSettings({ shuffleQuestions: false });
+      }
+    } else if (action === 'shuffle-options') {
+      setOptionSeed((s) => s + 1);
+      if (!progress.settings.shuffleOptions) {
+        onUpdateSettings({ shuffleOptions: true });
+      }
+    } else if (action === 'reset-options') {
+      setOptionSeed(1);
+      if (progress.settings.shuffleOptions) {
+        onUpdateSettings({ shuffleOptions: false });
+      }
     }
+
+    if (resetSession) {
+      const targetIds = filteredQuestions.map((q) => q.id);
+      setSessionAnswers((prev) => {
+        const next = { ...prev };
+        for (const id of targetIds) delete next[id];
+        return next;
+      });
+      setShowExpMap((prev) => {
+        const next = { ...prev };
+        for (const id of targetIds) delete next[id];
+        return next;
+      });
+      setRevealedSheetIds((prev) => {
+        const next = { ...prev };
+        for (const id of targetIds) delete next[id];
+        return next;
+      });
+      setFreshHiddenIds((prev) => {
+        const next = { ...prev };
+        for (const id of targetIds) next[id] = true;
+        return next;
+      });
+      setCurrentIndex(0);
+      setPendingFocusQuestionId(null);
+    } else if (
+      action === 'shuffle-questions' ||
+      action === 'reset-questions'
+    ) {
+      setPendingFocusQuestionId(activeIdBefore);
+    }
+
+    setShuffleModalAction(null);
   };
 
   const handleResetSession = () => {
-    setSessionAnswers({});
-    setShowExpMap({});
-    setRevealedSheetIds({});
+    const targetIds = filteredQuestions.map((q) => q.id);
+    setSessionAnswers((prev) => {
+      const next = { ...prev };
+      for (const id of targetIds) delete next[id];
+      return next;
+    });
+    setShowExpMap((prev) => {
+      const next = { ...prev };
+      for (const id of targetIds) delete next[id];
+      return next;
+    });
+    setRevealedSheetIds((prev) => {
+      const next = { ...prev };
+      for (const id of targetIds) delete next[id];
+      return next;
+    });
+    setFreshHiddenIds((prev) => {
+      const next = { ...prev };
+      for (const id of targetIds) next[id] = true;
+      return next;
+    });
     setCurrentIndex(0);
   };
 
   // Keyboard shortcuts for single-question fast drilling
   useEffect(() => {
-    if (viewLayout !== 'single' || !activeQuestion) return;
+    if (viewLayout !== 'single' || !activeQuestion || shuffleModalAction) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -293,6 +451,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     safeIndex,
     filteredQuestions.length,
     sessionAnswers,
+    shuffleModalAction,
     onToggleBookmark,
   ]);
 
@@ -361,7 +520,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 value={selectedChapter}
                 onChange={(e) => {
                   const val = e.target.value;
-                  setSelectedChapter(val === 'all' ? 'all' : Number(val));
+                  const nextChapter = val === 'all' ? 'all' : Number(val);
+                  setSelectedChapter(nextChapter);
+                  onChapterChange?.(nextChapter);
                   setWrongRetryIds(null);
                   setCurrentIndex(0);
                 }}
@@ -388,35 +549,57 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={handleShuffleNow}
-              className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                progress.settings.shuffleQuestions
-                  ? 'border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
-              }`}
-            >
-              <Shuffle className="h-3.5 w-3.5" />
-              <span>Tráo câu</span>
-            </button>
+            <div className="inline-flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setShuffleModalAction('shuffle-questions')}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  progress.settings.shuffleQuestions
+                    ? 'border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                }`}
+              >
+                <Shuffle className="h-3.5 w-3.5" />
+                <span>Tráo câu</span>
+              </button>
+              {progress.settings.shuffleQuestions && (
+                <button
+                  type="button"
+                  onClick={() => setShuffleModalAction('reset-questions')}
+                  title="Đưa thứ tự câu hỏi về mặc định (1–98)"
+                  className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100 whitespace-nowrap shrink-0"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Về mặc định</span>
+                </button>
+              )}
+            </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setShuffleSeed((s) => s + 1);
-                onUpdateSettings({
-                  shuffleOptions: !progress.settings.shuffleOptions,
-                });
-              }}
-              className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                progress.settings.shuffleOptions
-                  ? 'border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
-                  : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
-              }`}
-            >
-              <span>Tráo A–D</span>
-            </button>
+            <div className="inline-flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setShuffleModalAction('shuffle-options')}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  progress.settings.shuffleOptions
+                    ? 'border-sky-300 bg-sky-50 text-sky-800 dark:border-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700'
+                }`}
+              >
+                <Shuffle className="h-3.5 w-3.5" />
+                <span>Tráo A–D</span>
+              </button>
+              {progress.settings.shuffleOptions && (
+                <button
+                  type="button"
+                  onClick={() => setShuffleModalAction('reset-options')}
+                  title="Đưa thứ tự đáp án A–D về mặc định"
+                  className="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-slate-100 whitespace-nowrap shrink-0"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Về mặc định</span>
+                </button>
+              )}
+            </div>
 
             <div className="flex items-center rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
               <button
@@ -633,6 +816,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         <div className="grid gap-6 lg:grid-cols-[1fr_260px] lg:items-start">
           <div className="space-y-4">
             <QuestionCard
+              key={activeQuestion.id}
               question={activeQuestion}
               displayOptions={activeDisplayOptions}
               selectedOriginalIndex={sessionAnswers[activeQuestion.id] ?? null}
@@ -691,7 +875,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
           {/* Side question navigator — shifts top cleanly when header auto-hides */}
           <aside
-            className={`hidden lg:block rounded-xl border border-slate-200 bg-white p-4 transition-[top] duration-200 ease-out dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto ${
+            className={`hidden lg:block rounded-xl border border-slate-200 bg-white p-4 transition-[top] duration-200 ease-out dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto no-scrollbar ${
               headerHidden ? 'lg:top-4' : 'lg:top-20'
             }`}
           >
@@ -704,38 +888,26 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               </span>
             </div>
 
-            <div className="grid max-h-[360px] grid-cols-5 gap-1.5 overflow-y-auto pr-1">
+            <div className="grid max-h-[360px] grid-cols-5 gap-1.5 overflow-y-auto no-scrollbar pr-0.5">
               {filteredQuestions.map((q, idx) => {
-                const chosen = sessionAnswers[q.id];
                 const isActive = idx === safeIndex;
                 const isBookmarked = progress.bookmarks.includes(q.id);
-                let cls =
-                  'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700';
-
-                if (chosen !== undefined && q.correctIndex !== null) {
-                  cls =
-                    chosen === q.correctIndex
-                      ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                      : 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-700 dark:bg-rose-950/60 dark:text-rose-300';
-                } else if (q.missingImage) {
-                  cls =
-                    'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-300';
-                } else if (progress.stats[q.id]?.attempts) {
-                  cls = progress.wrongIds.includes(q.id)
-                    ? 'border-rose-200 bg-rose-50/70 text-rose-700 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-300'
-                    : 'border-sky-200 bg-sky-50/70 text-sky-800 dark:border-sky-800 dark:bg-sky-950/30 dark:text-sky-300';
-                }
-
-                if (isActive) {
-                  cls += ' ring-2 ring-sky-600 ring-offset-1 dark:ring-sky-400 dark:ring-offset-slate-900';
-                }
+                const { cls: baseCls, statusText } = getPaletteTileMeta(
+                  q,
+                  sessionAnswers,
+                  progress,
+                  freshHiddenIds
+                );
+                const cls = isActive
+                  ? `${baseCls} ring-2 ring-sky-600 ring-offset-1 dark:ring-sky-400 dark:ring-offset-slate-900`
+                  : baseCls;
 
                 return (
                   <button
                     key={q.id}
                     type="button"
                     onClick={() => setCurrentIndex(idx)}
-                    title={`Câu ${q.id} (${q.originalId})${isBookmarked ? ' · Đã lưu' : ''}`}
+                    title={`Câu ${q.id} (${q.originalId}) — ${statusText}${isBookmarked ? ' · Đã lưu' : ''}`}
                     className={`relative flex h-9 items-center justify-center rounded-md border font-mono text-xs font-medium tabular-nums transition-colors ${cls}`}
                   >
                     {q.id}
@@ -758,6 +930,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-sm bg-rose-500/80" />
                 <span>Sai / cần ôn lại</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-sm bg-sky-400/80" />
+                <span>Đã làm trước đó</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-sm bg-amber-400" />
@@ -804,31 +980,19 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                   </button>
                 </div>
 
-                <div className="grid max-h-[50vh] grid-cols-6 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-8">
+                <div className="grid max-h-[50vh] grid-cols-6 gap-1.5 overflow-y-auto no-scrollbar pr-0.5 sm:grid-cols-8">
                   {filteredQuestions.map((q, idx) => {
-                    const chosen = sessionAnswers[q.id];
                     const isActive = idx === safeIndex;
                     const isBookmarked = progress.bookmarks.includes(q.id);
-                    let cls =
-                      'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300';
-
-                    if (chosen !== undefined && q.correctIndex !== null) {
-                      cls =
-                        chosen === q.correctIndex
-                          ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                          : 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-700 dark:bg-rose-950/60 dark:text-rose-300';
-                    } else if (q.missingImage) {
-                      cls =
-                        'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-300';
-                    } else if (progress.stats[q.id]?.attempts) {
-                      cls = progress.wrongIds.includes(q.id)
-                        ? 'border-rose-200 bg-rose-50/70 text-rose-700 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-300'
-                        : 'border-sky-200 bg-sky-50/70 text-sky-800 dark:border-sky-800 dark:bg-sky-950/30 dark:text-sky-300';
-                    }
-
-                    if (isActive) {
-                      cls += ' ring-2 ring-sky-600 ring-offset-1 dark:ring-sky-400 dark:ring-offset-slate-900';
-                    }
+                    const { cls: baseCls, statusText } = getPaletteTileMeta(
+                      q,
+                      sessionAnswers,
+                      progress,
+                      freshHiddenIds
+                    );
+                    const cls = isActive
+                      ? `${baseCls} ring-2 ring-sky-600 ring-offset-1 dark:ring-sky-400 dark:ring-offset-slate-900`
+                      : baseCls;
 
                     return (
                       <button
@@ -838,6 +1002,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                           setCurrentIndex(idx);
                           setMobilePaletteOpen(false);
                         }}
+                        title={`Câu ${q.id} (${q.originalId}) — ${statusText}${isBookmarked ? ' · Đã lưu' : ''}`}
                         className={`relative flex h-10 items-center justify-center rounded-md border font-mono text-xs font-medium tabular-nums ${cls}`}
                       >
                         {q.id}
@@ -864,7 +1029,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             const opts = getDisplayOptions(
               q,
               progress.settings.shuffleOptions,
-              shuffleSeed
+              optionSeed
             );
             const hide =
               !progress.settings.showAllAnswers && !revealedSheetIds[q.id];
@@ -892,6 +1057,19 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           })}
         </div>
       )}
+
+      {/* Confirmation dialog for shuffle / reset to default */}
+      <ShuffleConfirmModal
+        action={shuffleModalAction}
+        currentAnsweredCount={answeredInSession}
+        onKeepResults={() => {
+          if (shuffleModalAction) applyShuffleAction(shuffleModalAction, false);
+        }}
+        onResetSession={() => {
+          if (shuffleModalAction) applyShuffleAction(shuffleModalAction, true);
+        }}
+        onCancel={() => setShuffleModalAction(null)}
+      />
     </div>
   );
 };

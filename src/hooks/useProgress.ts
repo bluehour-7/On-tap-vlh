@@ -3,15 +3,24 @@ import { AppSettings, ExamResult, ProgressData } from '../types';
 import {
   createEmptyProgress,
   loadProgress,
+  MAX_EXAM_HISTORY,
   sanitizeProgress,
   saveProgress,
 } from '../utils/storage';
 
 export function useProgress() {
   const [progress, setProgress] = useState<ProgressData>(() => loadProgress());
+  const [storageError, setStorageError] = useState<'quota' | 'unknown' | null>(
+    null
+  );
 
   useEffect(() => {
-    saveProgress(progress);
+    const res = saveProgress(progress);
+    if (res.ok) {
+      setStorageError(null);
+    } else {
+      setStorageError(res.reason);
+    }
   }, [progress]);
 
   useEffect(() => {
@@ -132,9 +141,40 @@ export function useProgress() {
         ...prev,
         stats: nextStats,
         wrongIds: nextWrong,
-        examHistory: [result, ...prev.examHistory].slice(0, 30),
+        examHistory: [result, ...prev.examHistory].slice(0, MAX_EXAM_HISTORY),
       };
     });
+  }, []);
+
+  const deleteExamResult = useCallback((examId: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      examHistory: prev.examHistory.filter((item) => item.id !== examId),
+    }));
+  }, []);
+
+  const restoreExamResult = useCallback((item: ExamResult, index: number) => {
+    setProgress((prev) => {
+      if (prev.examHistory.some((entry) => entry.id === item.id)) return prev;
+      const next = [...prev.examHistory];
+      const safeIndex = Math.max(0, Math.min(index, next.length));
+      next.splice(safeIndex, 0, item);
+      return {
+        ...prev,
+        examHistory: next.slice(0, MAX_EXAM_HISTORY),
+      };
+    });
+  }, []);
+
+  const clearExamHistory = useCallback(() => {
+    setProgress((prev) => ({
+      ...prev,
+      examHistory: [],
+    }));
+  }, []);
+
+  const dismissStorageError = useCallback(() => {
+    setStorageError(null);
   }, []);
 
   const resetWrongQuestions = useCallback((questionIds: number[]) => {
@@ -194,11 +234,16 @@ export function useProgress() {
 
   return {
     progress,
+    storageError,
+    dismissStorageError,
     recordAnswer,
     markAsMastered,
     resetWrongQuestions,
     toggleBookmark,
     addExamResult,
+    deleteExamResult,
+    restoreExamResult,
+    clearExamHistory,
     updateSettings,
     resetProgress,
     importProgress,

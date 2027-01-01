@@ -73,6 +73,27 @@
   font-variant-numeric: tabular-nums;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .sidebar-expanded-w {
+    width: var(--sidebar-w, 256px);
+  }
+  .sidebar-rail-offset {
+    padding-left: 3.5rem;
+  }
+  .sidebar-pinned-offset {
+    padding-left: var(--sidebar-w, 256px);
+  }
+}
+
 .perspective-1200 {
   perspective: 1200px;
 }

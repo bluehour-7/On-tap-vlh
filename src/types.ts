@@ -60,6 +60,8 @@ export interface AppSettings {
   shuffleOptions: boolean;
   showAllAnswers: boolean;
   aiEnabled: boolean;
+  sidebarPinned?: boolean;
+  sidebarWidth?: number;
 }
 
 export interface ProgressData {

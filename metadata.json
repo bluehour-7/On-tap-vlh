@@ -1,0 +1,6 @@
+{
+  "name": "Ôn tập Vật liệu học",
+  "description": "Ứng dụng ôn tập trắc nghiệm tương tác môn Vật liệu học gồm 98 câu hỏi chuẩn hóa theo 8 chương, thi thử 40 câu bấm giờ, flashcard và thống kê điểm yếu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

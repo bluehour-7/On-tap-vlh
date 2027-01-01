@@ -1,0 +1,1489 @@
+[
+  {
+    "id": 1,
+    "originalId": "Câu 54",
+    "chapter": 1,
+    "prompt": "Các nguyên tử sắp xếp theo một trật tự nhất định trong không gian được gọi là:",
+    "options": [
+      "Ô cơ sở",
+      "Cấu tạo mạng tinh thể",
+      "Mạng tinh thể",
+      "Hình dáng mạng nguyên tử"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mạng tinh thể là mô hình hình học biểu diễn sự sắp xếp tuần hoàn, trật tự của các nguyên tử/ion trong không gian; còn ô cơ sở là đơn vị tuần hoàn nhỏ nhất đại diện cho mạng đó.",
+    "memoryTip": "Toàn bộ không gian = Mạng tinh thể; đơn vị nhỏ nhất = Ô cơ sở."
+  },
+  {
+    "id": 2,
+    "originalId": "Câu 21",
+    "chapter": 1,
+    "prompt": "Chọn đáp án không đúng về vật liệu kim loại?",
+    "options": [
+      "Cấu trúc xếp chặt cao, liên kết bằng điện tử tự do",
+      "Thành phần chủ yếu là hợp kim",
+      "Không cho ánh sáng đi qua, dễ biến dạng dẻo",
+      "Trong mạng tinh thể của kim loại không tồn tại các khuyết tật"
+    ],
+    "correctIndex": 3,
+    "explanation": "Mạng tinh thể của mọi kim loại thực tế luôn tồn tại các khuyết tật (sai lệch điểm, đường, mặt, khối) chứ không bao giờ hoàn hảo tuyệt đối.",
+    "memoryTip": "Kim loại thực tế LUÔN tồn tại khuyết tật (điểm, đường, mặt, khối)."
+  },
+  {
+    "id": 3,
+    "originalId": "Câu 49",
+    "chapter": 1,
+    "prompt": "Lý do không có kim loại nguyên chất 100%:",
+    "options": [
+      "Con người không muốn tạo ra chúng",
+      "Cơ tính kém",
+      "Giá thành cao",
+      "Không thể loại bỏ hoàn toàn tạp chất"
+    ],
+    "correctIndex": 3,
+    "explanation": "Các quá trình nấu luyện và tinh chế thực tế chỉ khử được tạp chất xuống đến một giới hạn nhất định, không thể tách bỏ tuyệt đối 100% tạp chất ra khỏi kim loại.",
+    "memoryTip": "Nấu luyện thực tế không thể tách bỏ tuyệt đối 100% tạp chất."
+  },
+  {
+    "id": 4,
+    "originalId": "Câu 45",
+    "chapter": 1,
+    "prompt": "Số nguyên tử trong một ô cơ sở lớn nhất:",
+    "options": [
+      "Như nhau",
+      "Lập phương tâm khối A2",
+      "Lục giác xếp chặt",
+      "Lập phương tâm mặt A1"
+    ],
+    "correctIndex": 2,
+    "explanation": "Trong ba kiểu mạng tinh thể kim loại điển hình, mạng lục giác xếp chặt (A3) có 6 nguyên tử trong một ô cơ sở, lớn hơn lập phương tâm mặt A1 (4 nguyên tử) và lập phương tâm khối A2 (2 nguyên tử).",
+    "memoryTip": "Số nguyên tử/ô: A2 = 2 · A1 = 4 · A3 = 6 (lớn nhất)."
+  },
+  {
+    "id": 5,
+    "originalId": "Câu 24",
+    "chapter": 1,
+    "prompt": "Hãy cho biết kiểu mạng tinh thể của kim loại nguyên chất có hình biểu diễn (hình 1) sau:",
+    "options": [
+      "Lập phương tâm mặt",
+      "Mạng vô định hình",
+      "Lập phương tâm khối",
+      "Lục giác xếp chặt"
+    ],
+    "correctIndex": null,
+    "explanation": "Cách nhận biết nhanh khi nhìn hình trên LMS: 1 nguyên tử ở tâm hình lập phương là Lập phương tâm khối (A2); 6 nguyên tử ở tâm 6 mặt là Lập phương tâm mặt (A1); khối lăng trụ 6 cạnh có 3 nguyên tử ở giữa là Lục giác xếp chặt (A3).",
+    "memoryTip": "1 tâm khối = A2 · 6 tâm mặt = A1 · lăng trụ 6 cạnh (3 giữa) = A3.",
+    "answerLabelOverride": "Phụ thuộc hình vẽ hiển thị trên màn hình LMS",
+    "missingImage": true,
+    "answerDependsOnImage": true,
+    "note": "Câu hỏi gốc trên LMS có hình vẽ minh họa nhưng bị thiếu trong file PDF."
+  },
+  {
+    "id": 6,
+    "originalId": "Câu 36",
+    "chapter": 1,
+    "prompt": "Lỗ hổng trong cấu trúc mạng:",
+    "options": [
+      "Lỗ hổng khối 4 mặt tạo bởi 4 nguyên tử trong mạng lập phương tâm khối",
+      "Lỗ hổng khối 8 mặt tạo bởi 6 nguyên tử trong mạng vô định hình",
+      "Lỗ hổng khối 8 mặt tạo bởi 6 nguyên tử trong mạng lập phương tâm diện",
+      "Lỗ hổng khối 8 mặt tạo bởi 6 nguyên tử trong mạng lập phương tâm khối"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lỗ hổng khối 8 mặt (bát diện) được bao quanh bởi 6 nguyên tử tại các nút mạng và thể hiện đối xứng đặc trưng nhất trong mạng lập phương tâm diện (tâm mặt A1, Hình 1.20a giáo trình).",
+    "memoryTip": "Lỗ hổng 8 mặt (bát diện) = 6 nguyên tử trong mạng lập phương tâm diện (A1).",
+    "missingImage": true,
+    "answerDependsOnImage": false,
+    "note": "PDF gắn nhãn [Thiếu hình gốc] (tham chiếu Hình 1.20a giáo trình) nhưng vẫn giữ đáp án đúng là phương án c."
+  },
+  {
+    "id": 7,
+    "originalId": "Câu 39",
+    "chapter": 1,
+    "prompt": "Khi vật liệu kim loại có chuyển biến thù hình, chọn đáp án đúng?",
+    "options": [
+      "Không có sự thay đổi về thể tích và cơ tính",
+      "Có sự thay đổi về thể tích và không có sự thay đổi về cơ tính",
+      "Bao giờ cũng có sự thay đổi về thể tích và cơ tính",
+      "Chỉ có sự thay đổi về cơ tính"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chuyển biến thù hình làm thay đổi kiểu mạng tinh thể và mật độ xếp chặt (ví dụ mạng A2 sang A1), dẫn đến thay đổi đồng thời cả thể tích riêng lẫn cơ tính (do số hệ trượt thay đổi).",
+    "memoryTip": "Chuyển biến thù hình = đổi kiểu mạng → đổi cả thể tích lẫn cơ tính."
+  },
+  {
+    "id": 8,
+    "originalId": "Câu 51",
+    "chapter": 1,
+    "prompt": "Vùng biên giới hạt có đặc điểm nào?",
+    "options": [
+      "Ít tương tác với các sai lệch khác",
+      "Không tương tác với các sai lệch khác",
+      "Có tương tác mạnh với các pha khác",
+      "Có tương tác mạnh với các sai lệch khác"
+    ],
+    "correctIndex": 3,
+    "explanation": "Biên giới hạt là sai lệch mặt có năng lượng cao nên cản trở mạnh chuyển động của các lệch (sai lệch đường), giúp hóa bền vật liệu và thu hút tạp chất thiên tích về.",
+    "memoryTip": "Biên giới hạt năng lượng cao → tương tác mạnh, cản trở lệch."
+  },
+  {
+    "id": 9,
+    "originalId": "Câu 59",
+    "chapter": 2,
+    "prompt": "Định nghĩa dung dịch rắn của hợp kim:",
+    "options": [
+      "Là một dạng cấu trúc ceramic tạo bởi hai nguyên, trong đó một nguyên bảo tồn được kiểu mạng gọi là dung môi, nguyên thứ hai hòa tan vào trong kiểu mạng đó gọi là chất tan",
+      "Là một dạng cấu trúc hợp kim tạo bởi hai nguyên, trong đó một nguyên bảo tồn được kiểu mạng gọi là dung môi, nguyên thứ hai hòa tan vào trong kiểu mạng đó gọi là chất tan",
+      "Là một dạng cấu trúc polyme tạo bởi hai nguyên, trong đó một nguyên bảo tồn được kiểu mạng gọi là dung môi, nguyên thứ hai hòa tan vào trong kiểu mạng đó gọi là chất tan",
+      "Là một dạng cấu trúc compozit tạo bởi hai nguyên, trong đó một nguyên bảo tồn được kiểu mạng gọi là dung môi, nguyên thứ hai hòa tan vào trong kiểu mạng đó gọi là chất tan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dung dịch rắn là pha đồng nhất đặc trưng của hợp kim, trong đó cấu tử nền giữ nguyên kiểu mạng tinh thể gọi là dung môi, còn cấu tử hòa tan vào mạng đó gọi là chất tan.",
+    "memoryTip": "Dung dịch rắn = pha đồng nhất của hợp kim (dung môi giữ mạng + chất tan)."
+  },
+  {
+    "id": 10,
+    "originalId": "Câu 159",
+    "chapter": 2,
+    "prompt": "Dung dịch rắn xen kẽ là:",
+    "options": [
+      "Pha rắn trong đó nguyên tử chất tan nằm ở các lỗ hổng trong mạng dung môi",
+      "Dung dịch rắn trong đó nguyên tử chất tan nằm xen kẽ trong mạng dung môi",
+      "Dung dịch rắn trong đó nguyên tử dung môi và chất tan nằm xen kẽ nhau",
+      "Pha rắn trong đó các loại nguyên tử nằm xen kẽ lẫn nhau"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ở dung dịch rắn xen kẽ, nguyên tử chất tan có kích thước nhỏ (như C, N, B, H) chui vào các lỗ hổng giữa các nút mạng tinh thể dung môi; phương án b chỉ lặp lại từ 'xen kẽ' mà không chỉ rõ vị trí lỗ hổng.",
+    "memoryTip": "Xen kẽ = nguyên tử nhỏ (C, N, B, H) chui vào LỖ HỔNG mạng dung môi."
+  },
+  {
+    "id": 11,
+    "originalId": "Câu 63",
+    "chapter": 2,
+    "prompt": "Hỗn hợp cơ học là gì?",
+    "options": [
+      "Là các tổ chức của hợp kim có ba pha cùng tồn tại trong một thể thống nhất, ba pha được tạo ra cùng một lúc và giữ nguyên bề mặt phân pha.",
+      "Là các tổ chức của hợp kim có hai pha cùng tồn tại trong một thể thống nhất, hai pha được tạo ra cùng một lúc và giữ nguyên bề mặt phân pha.",
+      "Là các tổ chức của hợp kim có ba pha cùng tồn tại trong một thể thống nhất, hai pha được tạo ra cùng một lúc và giữ nguyên bề mặt phân pha.",
+      "Là các tổ chức của hợp kim có hai pha cùng tồn tại trong một thể thống nhất, hai pha được tạo ra cùng một lúc và không giữ nguyên bề mặt phân pha."
+    ],
+    "correctIndex": 1,
+    "explanation": "Trong hợp kim 2 nguyên, hỗn hợp cơ học (như Peclit gồm α + Fe₃C hay Lêđêburit gồm γ + Fe₃C) gồm hai pha cùng kết tinh/chuyển biến đồng thời và vẫn giữ nguyên ranh giới phân pha giữa chúng.",
+    "memoryTip": "Hỗn hợp cơ học (hệ 2 nguyên) = 2 pha cùng tạo ra, giữ nguyên mặt phân pha."
+  },
+  {
+    "id": 12,
+    "originalId": "Câu 50",
+    "chapter": 2,
+    "prompt": "Hợp chất hóa học (câu hỏi nhận diện khái niệm bị rút gọn phần dẫn trên LMS):",
+    "options": [
+      "Hợp chất hóa học",
+      "Hỗn hợp hóa học",
+      "Hỗn hợp",
+      "Hợp chất"
+    ],
+    "correctIndex": 0,
+    "explanation": "Các nguyên tố liên kết hóa học với nhau theo tỷ lệ thành phần xác định, có công thức hóa học và kiểu mạng tinh thể riêng biệt được gọi là hợp chất hóa học.",
+    "memoryTip": "Tỷ lệ xác định + công thức hóa học + kiểu mạng riêng = Hợp chất hóa học.",
+    "note": "Phần dẫn của câu hỏi gốc trên LMS bị rút gọn trong file PDF."
+  },
+  {
+    "id": 13,
+    "originalId": "Câu 109",
+    "chapter": 2,
+    "prompt": "Giản đồ 2 nguyên loại 3:",
+    "options": [
+      "Đường ACEDB là đường cùng tinh",
+      "Đường AEB là đường rắn",
+      "Đường ACEDB là đường lỏng",
+      "Đường ACEDB là đường rắn"
+    ],
+    "correctIndex": 3,
+    "explanation": "Theo giản đồ pha 2 cấu tử loại III (hòa tan có hạn, Hình 2.11a giáo trình), đường biên phía trên AEB là đường lỏng và đường gấp khúc phía dưới ACEDB là đường rắn (đường đặc).",
+    "memoryTip": "Giản đồ loại III: AEB (trên) là đường lỏng · ACEDB (dưới) là đường rắn.",
+    "missingImage": true,
+    "answerDependsOnImage": false,
+    "note": "PDF gắn nhãn [Thiếu hình gốc] (tham chiếu Hình 2.11a giáo trình) nhưng vẫn giữ đáp án đúng là phương án d."
+  },
+  {
+    "id": 14,
+    "originalId": "Câu 140",
+    "chapter": 2,
+    "prompt": "Hợp chất ổn định của Fe và C:",
+    "options": [
+      "Fe₃C",
+      "Fe₂C",
+      "FeC, Fe₂C",
+      "FeC"
+    ],
+    "correctIndex": 0,
+    "explanation": "Trên giản đồ trạng thái Fe–Fe₃C, Xêmentit (Fe₃C, chứa 6,67–6,7% C) là hợp chất hóa học trung gian đặc trưng và ổn định nhất trong cấu trúc của thép và gang.",
+    "memoryTip": "Hợp chất ổn định của Fe–C là Xêmentit Fe₃C (6,67% C)."
+  },
+  {
+    "id": 15,
+    "originalId": "Câu 2",
+    "chapter": 2,
+    "prompt": "Theo giản đồ trạng thái Fe-C, đường xác định nhiệt độ chảy hoàn toàn hay bắt đầu kết tinh là đường?",
+    "options": [
+      "PSKD",
+      "ABCD",
+      "AHJECD",
+      "AHJECF"
+    ],
+    "correctIndex": 1,
+    "explanation": "Trên giản đồ trạng thái Fe–Fe₃C, ABCD là đường lỏng (xác định nhiệt độ chảy hoàn toàn khi nung nóng hoặc bắt đầu kết tinh khi làm nguội), còn AHJECF là đường đặc (rắn).",
+    "memoryTip": "Giản đồ Fe–C: ABCD = đường lỏng · AHJECF = đường đặc (rắn)."
+  },
+  {
+    "id": 16,
+    "originalId": "Câu 5",
+    "chapter": 2,
+    "prompt": "Theo giản đồ trạng thái Fe-C, phản ứng cùng tích xảy ra khi nhiệt độ là?",
+    "options": [
+      "910°C",
+      "1147°C",
+      "727°C",
+      "1499°C"
+    ],
+    "correctIndex": 2,
+    "explanation": "Phản ứng cùng tích (Austenit γ chuyển biến thành Peclit gồm α + Fe₃C) xảy ra đẳng nhiệt tại đường PSK ở nhiệt độ 727°C.",
+    "memoryTip": "Cùng tích (PSK): 727°C, γ → P (α + Fe₃C)."
+  },
+  {
+    "id": 17,
+    "originalId": "Câu 171",
+    "chapter": 2,
+    "prompt": "Ferit bắt đầu hòa tan vào Austenit khi nung nóng đến nhiệt độ (°C):",
+    "options": [
+      "600",
+      "727",
+      "400",
+      "500"
+    ],
+    "correctIndex": 1,
+    "explanation": "Khi nung nóng thép qua đường tới hạn A1 (727°C), Peclit (α + Fe₃C) bắt đầu chuyển biến thành Austenit (γ), tức là Ferit và Xêmentit bắt đầu hòa tan để tạo thành Austenit.",
+    "memoryTip": "Nung qua A₁ = 727°C: Ferit + Fe₃C bắt đầu hòa tan tạo Austenit (γ)."
+  },
+  {
+    "id": 18,
+    "originalId": "Câu 173",
+    "chapter": 2,
+    "prompt": "Feα ở nhiệt độ thường có hàm lượng %C là:",
+    "options": [
+      "1%",
+      "1,5%",
+      "0,02%",
+      "0,2%"
+    ],
+    "correctIndex": 2,
+    "explanation": "Giới hạn hòa tan cacbon tối đa của dung dịch rắn Ferit (Feα) là 0,02% (tại 727°C, giảm xuống ~0,006% ở nhiệt độ thường); các giá trị 0,2%, 1%, 1,5% thuộc vùng của Austenit (Feγ).",
+    "memoryTip": "Giới hạn hòa tan C trong Feα = 0,02% (tại 727°C)."
+  },
+  {
+    "id": 19,
+    "originalId": "Câu 177",
+    "chapter": 2,
+    "prompt": "Lêđêburit là hỗn hợp cơ học cùng tinh của:",
+    "options": [
+      "Le và Ferit",
+      "Xe và Le",
+      "Xe và Austenit",
+      "Xe và Ferit"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ở 4,3% C tại nhiệt độ cùng tinh (1147°C), hợp kim lỏng kết tinh đồng thời thành hỗn hợp cơ học gồm hai pha là Austenit (γ) và Xêmentit (Xe, Fe₃C), gọi là Lêđêburit.",
+    "memoryTip": "Lêđêburit (4,3% C, 1147°C) = Austenit (γ) + Xêmentit (Xe)."
+  },
+  {
+    "id": 20,
+    "originalId": "Câu 143",
+    "chapter": 2,
+    "prompt": "Xêmentit thứ ba (XeIII) là loại?",
+    "options": [
+      "Là loại được tiết ra từ dung dịch rắn Ferit ở trong khoảng nhiệt độ thấp hơn 727°C khi độ hòa tan giới hạn của cácbon trong Ferit giảm từ 0,02% xuống 0,006%",
+      "Là loại được tiết ra từ dung dịch rắn Auxtenit ở trong khoảng nhiệt độ (727÷1147)°C khi độ hòa tan của cacbon ở trong pha này giảm từ 2,14% xuống còn 0,8%",
+      "Là hợp kim lỏng",
+      "Là loại kết tinh từ hợp kim lỏng, nó được tạo thành trong các hợp kim chứa nhiều hơn 4,3% và trong khoảng nhiệt độ (1147÷1600)°C"
+    ],
+    "correctIndex": 0,
+    "explanation": "Trên giản đồ Fe–Fe₃C, XeIII tiết ra từ Ferit theo đường PQ (< 727°C) với lượng rất nhỏ; mô tả (b) là Xêmentit II (XeII) và mô tả (d) là Xêmentit I (XeI).",
+    "memoryTip": "XeI: từ lỏng · XeII: từ γ (727–1147°C) · XeIII: từ α (< 727°C)."
+  },
+  {
+    "id": 21,
+    "originalId": "Câu 98",
+    "chapter": 2,
+    "prompt": "Tổ chức pha của hợp kim Fe - C (có 0,006% C) tại 1500°C có thành phần là:",
+    "options": [
+      "γ",
+      "г",
+      "δ",
+      "α"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sắt nguyên chất và hợp kim rất ít cacbon (0,006% C) nằm trong vùng đơn pha δ (sắt delta, mạng A2) ở khoảng nhiệt độ từ 1394°C đến dưới điểm nóng chảy (~1538°C).",
+    "memoryTip": "Fe–C ít C tại 1394–1538°C (1500°C) → pha δ (mạng A2)."
+  },
+  {
+    "id": 22,
+    "originalId": "Câu 90",
+    "chapter": 2,
+    "prompt": "Tổ chức pha của hợp kim Fe - C (có 0,4% C) tại 950°C có thành phần là:",
+    "options": [
+      "F + Lê + XêI",
+      "γ + Lê + XêI",
+      "γ",
+      "Lê + XêII"
+    ],
+    "correctIndex": 2,
+    "explanation": "Với 0,4% C, điểm chuyển biến hoàn toàn thành Austenit (đường GS) nằm dưới 850°C. Tại 950°C, hợp kim nằm hoàn toàn trong vùng đơn pha Austenit (γ).",
+    "memoryTip": "0,4% C tại 950°C (trên đường GS) → đơn pha Austenit (γ)."
+  },
+  {
+    "id": 23,
+    "originalId": "Câu 93",
+    "chapter": 2,
+    "prompt": "Tổ chức pha của hợp kim Fe - C (có 3% C) tại 500°C có thành phần là:",
+    "options": [
+      "Lê + δ + γ",
+      "P + Lê + XêII",
+      "δ + XêII",
+      "XêII + γ + F"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hợp kim 3% C là gang trắng trước cùng tinh (2,14% < C < 4,3%). Tại 500°C (dưới đường cùng tích 727°C), pha γ đã chuyển biến hoàn toàn nên tổ chức gồm Peclit, Lêđêburit và Xêmentit thứ hai.",
+    "memoryTip": "3% C là gang trắng trước cùng tinh; tại 500°C → P + Lê + XeII."
+  },
+  {
+    "id": 24,
+    "originalId": "Câu 181",
+    "chapter": 2,
+    "prompt": "Thép có hàm lượng C = 0,5% là thép gì?",
+    "options": [
+      "Trước cùng tích",
+      "Sau cùng tích",
+      "Cùng tinh",
+      "Cùng tích"
+    ],
+    "correctIndex": 0,
+    "explanation": "Theo giản đồ pha Fe–Fe₃C, điểm cùng tích nằm tại 0,76% C; các loại thép có hàm lượng cacbon nhỏ hơn 0,76% đều là thép trước cùng tích (tổ chức Ferit + Peclit).",
+    "memoryTip": "C < 0,76% → Thép trước cùng tích (F + P)."
+  },
+  {
+    "id": 25,
+    "originalId": "Câu 184",
+    "chapter": 2,
+    "prompt": "Thép có hàm lượng C = 1,9% là thép gì?",
+    "options": [
+      "Trước cùng tích",
+      "Cùng tích",
+      "Sau cùng tích",
+      "Cùng tinh"
+    ],
+    "correctIndex": 2,
+    "explanation": "Trên giản đồ Fe–Fe₃C, thép có hàm lượng C từ > 0,76% đến 2,14% được gọi là thép sau cùng tích (tổ chức ở nhiệt độ thường gồm Peclit + Xêmentit II).",
+    "memoryTip": "0,76% < C ≤ 2,14% → Thép sau cùng tích (P + XeII)."
+  },
+  {
+    "id": 26,
+    "originalId": "Câu 16",
+    "chapter": 2,
+    "prompt": "Thép có tổ chức Peclit và Xêmentit II có hàm lượng C là?",
+    "options": [
+      "C ≥ 2,14 %",
+      "C ≥ 0,6 %",
+      "C ≥ 0,8 %",
+      "C ≥ 0,7 %"
+    ],
+    "correctIndex": 2,
+    "explanation": "Thép có tổ chức Peclit + Xêmentit II là thép sau cùng tích (hàm lượng C vượt quá điểm cùng tích ~0,76–0,8% và nhỏ hơn 2,14% C). Trong 4 phương án trắc nghiệm của đề, mốc C ≥ 0,8 % là chính xác nhất.",
+    "memoryTip": "P + XeII = thép sau cùng tích → mốc C ≥ 0,8% (chính xác nhất trong 4 lựa chọn)."
+  },
+  {
+    "id": 27,
+    "originalId": "Câu 71",
+    "chapter": 2,
+    "prompt": "Hợp kim nào sau đây là gang?",
+    "options": [
+      "Hợp kim Fe - Cu có 4,5% Cu",
+      "Hợp kim Fe - Sn có 4,5% Sn",
+      "Hợp kim Fe - C có 4,5% C",
+      "Hợp kim Cu - Al có 3,5% Al"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gang là hợp kim của sắt và cacbon (Fe–C) có hàm lượng cacbon lớn hơn 2,14% (thường từ 2,5% đến 4,5% C).",
+    "memoryTip": "Gang: hợp kim Fe–C có C > 2,14% (ở đây 4,5% C)."
+  },
+  {
+    "id": 28,
+    "originalId": "Câu 72",
+    "chapter": 2,
+    "prompt": "Hợp kim nào sau đây là gang:",
+    "options": [
+      "Hợp kim Fe –C có 2,0% C.",
+      "Hợp kim Fe –C có 0,5% C.",
+      "Hợp kim Fe –C có 1,5% C.",
+      "Hợp kim Fe –C có 2,5% C."
+    ],
+    "correctIndex": 3,
+    "explanation": "Giới hạn phân chia giữa thép và gang trên giản đồ Fe– Fe₃C là 2,14% C; hợp kim chứa 2,5% C (> 2,14% C) là gang, còn các hợp kim ≤ 2,0% C là thép.",
+    "memoryTip": "Mốc thép/gang = 2,14% C → 2,5% C là gang."
+  },
+  {
+    "id": 29,
+    "originalId": "Câu 175",
+    "chapter": 2,
+    "prompt": "Gang có hàm lượng C = 3,5% là loại Gang gì?",
+    "options": [
+      "Trước cùng tinh",
+      "Sau cùng tinh",
+      "Cùng tích",
+      "Cùng tinh"
+    ],
+    "correctIndex": 0,
+    "explanation": "Trên giản đồ Fe–Fe₃C, gang trước cùng tinh có hàm lượng cacbon nằm trong khoảng từ 2,14% đến dưới 4,3% (điểm cùng tinh); với 3,5% C, hợp kim này là gang trước cùng tinh.",
+    "memoryTip": "Gang: 2,14–4,3% C = trước cùng tinh · > 4,3% C = sau cùng tinh."
+  },
+  {
+    "id": 30,
+    "originalId": "Câu 176",
+    "chapter": 2,
+    "prompt": "Phân loại gang theo hàm lượng C = 4,5%:",
+    "options": [
+      "Trước cùng tinh",
+      "Cùng tích",
+      "Sau cùng tinh",
+      "Cùng tinh"
+    ],
+    "correctIndex": 2,
+    "explanation": "Điểm cùng tinh của hệ Fe–C nằm tại 4,3% C; hợp kim có hàm lượng cacbon lớn hơn 4,3% (4,5% C) thuộc nhóm gang sau cùng tinh.",
+    "memoryTip": "4,5% C > 4,3% C → Gang sau cùng tinh."
+  },
+  {
+    "id": 31,
+    "originalId": "Câu 6",
+    "chapter": 3,
+    "prompt": "Đặc trưng độ bền của cơ tính:",
+    "options": [
+      "Là khả năng biến dạng của vật liệu khi chịu tác dụng của ngoại lực mà không bị phá hủy",
+      "Là khả năng cơ học của vật liệu chịu tác dụng của ngoại lực mà không bị phá hủy",
+      "Là khả năng của vật liệu chống lại biến dạng dẻo cục bộ khi có ngoại lực tác dụng thông qua vật nén",
+      "Là khả năng chịu đựng của vật liệu bởi các tải trọng đột ngột hay va đập đó mà không bị phá hủy"
+    ],
+    "correctIndex": 1,
+    "explanation": "Độ bền biểu thị sức chịu đựng của vật liệu chống lại biến dạng dẻo hoặc phá hủy dưới tác dụng của ngoại lực; phương án a là độ dẻo, c là độ cứng và d là độ dai va đập.",
+    "memoryTip": "Độ bền = chịu ngoại lực không bị phá hủy; dẻo = biến dạng; cứng = chống nén cục bộ."
+  },
+  {
+    "id": 32,
+    "originalId": "Câu 9",
+    "chapter": 3,
+    "prompt": "Hãy chọn đáp án đúng về đặc trưng độ dai va đập của cơ tính của vật liệu?",
+    "options": [
+      "Là khả năng chịu đựng của vật liệu bởi các tải trọng đột ngột hay va đập đó mà không bị phá hủy",
+      "Là khả năng cơ học của vật liệu chịu tác dụng của ngoại lực mà không bị phá hủy",
+      "Là khả năng biến dạng của vật liệu khi chịu tác dụng của ngoại lực mà không bị phá hủy",
+      "Là khả năng của vật liệu chống lại biến dạng dẻo cục bộ khi có ngoại lực tác dụng thông qua vật nén"
+    ],
+    "correctIndex": 0,
+    "explanation": "Độ dai va đập (ký hiệu ak) đo lường khả năng chống phá hủy của vật liệu dưới tác dụng của tải trọng động/va đập.",
+    "memoryTip": "Độ dai va đập (aₖ) = chịu tải trọng đột ngột / va đập không phá hủy."
+  },
+  {
+    "id": 33,
+    "originalId": "Câu 76",
+    "chapter": 3,
+    "prompt": "Vật liệu có cơ tính tổng hợp cao:",
+    "options": [
+      "Chống biến dạng dẻo tốt và chống phá hủy tốt",
+      "Độ bền cao, độ dẻo cao",
+      "Chống biến dạng đàn hồi và độ dẻo tốt",
+      "Độ cứng cao, độ bền cao, độ dẻo cao"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vật liệu kết cấu có cơ tính tổng hợp cao cần đồng thời có độ bền cao (chịu tải trọng lớn) và độ dẻo cao (hấp thụ năng lượng, tăng độ dai, tránh phá hủy giòn đột ngột).",
+    "memoryTip": "Cơ tính tổng hợp cao = độ bền cao + độ dẻo cao."
+  },
+  {
+    "id": 34,
+    "originalId": "Câu 56",
+    "chapter": 3,
+    "prompt": "Để dễ gia công áp lực thì kim loại cần có cơ tính nào cao?",
+    "options": [
+      "Độ dai",
+      "Độ dẻo",
+      "Độ bền",
+      "Độ cứng"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gia công áp lực (cán, rèn, dập, kéo) là quá trình làm biến dạng dẻo kim loại thành hình dáng mong muốn mà không bị nứt vỡ, nên đòi hỏi vật liệu có độ dẻo cao.",
+    "memoryTip": "Cán, rèn, dập, kéo (gia công áp lực) → cần ĐỘ DẺO cao."
+  },
+  {
+    "id": 35,
+    "originalId": "Câu 26",
+    "chapter": 3,
+    "prompt": "Sắp xếp theo thứ tự độ dẻo tăng dần:",
+    "options": [
+      "Zn, Cu, Feα",
+      "Cu, Zn, Feα",
+      "Zn, Feα, Cu",
+      "Feα, Cu, Zn"
+    ],
+    "correctIndex": 2,
+    "explanation": "Khả năng biến dạng dẻo tỷ lệ thuận với số hệ trượt và mật độ xếp chặt: Zn (mạng A3, chỉ có 3 hệ trượt chính) kém dẻo nhất < Feα (mạng A2, 12 hệ trượt nhưng kém xếp chặt hơn) < Cu (mạng A1, 12 hệ trượt, xếp chặt 74%).",
+    "memoryTip": "Độ dẻo theo mạng: A3 (Zn, 3 hệ) < A2 (Feα, 12 hệ) < A1 (Cu, 12 hệ xếp chặt)."
+  },
+  {
+    "id": 36,
+    "originalId": "Câu 110",
+    "chapter": 3,
+    "prompt": "Kim loại nào giòn nhất:",
+    "options": [
+      "Gang",
+      "Đồng",
+      "Nhôm",
+      "Thép"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gang chứa hàm lượng cacbon cao (> 2,14% C) tạo nhiều Xêmentit hoặc Graphit làm đứt gãy tính liên tục của nền kim loại, nên giòn nhất và không thể rèn dập; còn Đồng, Nhôm (mạng A1) và Thép dẻo hơn nhiều.",
+    "memoryTip": "Gang giàu C (> 2,14%) → nhiều Fe₃C/graphit → giòn nhất."
+  },
+  {
+    "id": 37,
+    "originalId": "Câu 12",
+    "chapter": 3,
+    "prompt": "Tính công nghệ của vật liệu:",
+    "options": [
+      "Tính dẫn nhiệt, tính dẫn điện, tính cắt gọt, tính hàn",
+      "Tính đúc, tính hàn, tính dẫn điện, tính cắt gọt",
+      "Tính chống mài mòn, tính dẫn điện, tính dẫn nhiệt, từ tính",
+      "Tính đúc, tính rèn, tính hàn, tính cắt gọt"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tính công nghệ là khả năng gia công chế tạo vật liệu bằng các phương pháp công nghệ như đúc, rèn, hàn, cắt gọt; các phương án còn lại đều lẫn lý tính (dẫn điện, dẫn nhiệt, từ tính) hoặc cơ tính.",
+    "memoryTip": "Tính công nghệ: đúc, rèn, hàn, cắt gọt (không lẫn dẫn điện/nhiệt/từ)."
+  },
+  {
+    "id": 38,
+    "originalId": "Câu 33",
+    "chapter": 3,
+    "prompt": "Khi vật đúc làm bằng vật liệu đó đông đặc, chọn đáp án đúng?",
+    "options": [
+      "Thép Các bon, Đồng, Chì là những kim loại nở ra",
+      "Kẽm, Mangan, Chì là những kim loại nở ra",
+      "Nhôm, vàng, gang trắng là những kim loại nở ra",
+      "Gang xám, silic, bitmut là những kim loại nở ra"
+    ],
+    "correctIndex": 3,
+    "explanation": "Đa số kim loại co ngót khi đông đặc, nhưng gang xám (do tiết ra graphit có khối lượng riêng nhỏ), silic và bitmut lại tăng thể tích (nở ra), giúp vật đúc điền đầy khuôn sắc nét.",
+    "memoryTip": "Đông đặc nở ra: Gang xám, Silic (Si), Bitmut (Bi)."
+  },
+  {
+    "id": 39,
+    "originalId": "Câu 95",
+    "chapter": 3,
+    "prompt": "Hình ảnh sau thể hiện phương pháp đo độ cứng nào (Hình 3.15 giáo trình)?",
+    "options": [
+      "Cả ba đáp án trên",
+      "Độ cứng Brinen",
+      "Độ cứng Vicke",
+      "Độ cứng Rockwell"
+    ],
+    "correctIndex": null,
+    "explanation": "Theo Hình 3.15 giáo trình: Mũi bi tròn đường kính D đo đường kính vết lõm d là Brinen (HB); mũi côn kim cương 120° hoặc bi 1,587 mm đo chiều sâu h là Rockwell (HR); mũi chóp kim cương đáy vuông 136° là Vicke (HV).",
+    "memoryTip": "Bi tròn = HB · Côn kim cương 120° đo sâu = HR · Chóp vuông 136° = HV.",
+    "answerLabelOverride": "Phụ thuộc hình vẽ hiển thị trên màn hình LMS",
+    "missingImage": true,
+    "answerDependsOnImage": true,
+    "note": "Câu hỏi gốc trên LMS có hình vẽ minh họa (Hình 3.15 giáo trình) nhưng bị thiếu trong file PDF."
+  },
+  {
+    "id": 40,
+    "originalId": "Câu 55",
+    "chapter": 3,
+    "prompt": "Phạm vi đo của phương pháp Rockwell:",
+    "options": [
+      "Cứng - dày",
+      "Cả A, B, C",
+      "Cứng - mỏng",
+      "Mềm"
+    ],
+    "correctIndex": 1,
+    "explanation": "Phương pháp Rockwell (HR) có nhiều thang đo và tải trọng khác nhau như HRC (vật liệu cứng - dày), HRA / thang bề mặt HRN (vật liệu cứng - mỏng) và HRB (vật liệu mềm).",
+    "memoryTip": "Rockwell (HR) đo đủ: cứng–dày (HRC), cứng–mỏng (HRA/HRN), mềm (HRB)."
+  },
+  {
+    "id": 41,
+    "originalId": "Câu 59",
+    "chapter": 3,
+    "prompt": "Những ký hiệu đơn vị đo độ cứng nào dưới đây là đúng:",
+    "options": [
+      "Đối với vật liệu kim loại mềm: HRB và cứng là: HRC",
+      "Đối với vật liệu kim loại mềm: HRA",
+      "Cả 3 trên đều sai",
+      "Đối với vật liệu kim loại cứng: HB"
+    ],
+    "correctIndex": 0,
+    "explanation": "Trong thang đo độ cứng Rockwell, HRB (dùng mũi bi thép 1/16 inch, tải 100 kG) đo vật liệu mềm/trung bình, còn HRC (mũi côn kim cương, tải 150 kG) đo thép tôi và vật liệu cứng.",
+    "memoryTip": "Mềm/trung bình = HRB (bi thép) · Cứng/thép tôi = HRC (côn kim cương)."
+  },
+  {
+    "id": 42,
+    "originalId": "Câu 69",
+    "chapter": 4,
+    "prompt": "Khi thấm C –N ở nhiệt độ cao người ta thực hiện ở khoảng nhiệt độ nào?",
+    "options": [
+      "900°C –940°C",
+      "860°C –900°C",
+      "780°C –820°C",
+      "820°C –860°C"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nhờ có Nitơ khuếch tán làm hạ thấp điểm tới hạn A1, quá trình thấm C–N ở nhiệt độ cao được tiến hành trong khoảng 820°C – 860°C (thấp hơn thấm cacbon đơn thuần 900°C – 940°C).",
+    "memoryTip": "Thấm C–N nhiệt độ cao = 820–860°C (thấp hơn thấm C 900–940°C)."
+  },
+  {
+    "id": 43,
+    "originalId": "Câu 23",
+    "chapter": 5,
+    "prompt": "Thép nào sau đây là thép lặng?",
+    "options": [
+      "CT38s",
+      "CT38",
+      "CT38n",
+      "C38"
+    ],
+    "correctIndex": 1,
+    "explanation": "Theo quy ước ký hiệu thép cacbon thông dụng (TCVN), thép lặng (khử oxy triệt để) không ghi thêm chữ cái phía sau con số chỉ giới hạn bền; còn 's' là thép sôi và 'n' là thép nửa lặng.",
+    "memoryTip": "Thép C thông dụng: không hậu tố = lặng · s = sôi · n = nửa lặng."
+  },
+  {
+    "id": 44,
+    "originalId": "Câu 24",
+    "chapter": 5,
+    "prompt": "Mác thép nào sau đây là thép sôi?",
+    "options": [
+      "CT38",
+      "CT38n",
+      "CT38s",
+      "C38"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chữ cái 's' ở cuối mác thép cacbon thông dụng biểu thị thép sôi (khử oxy không triệt để bằng fero-Mn).",
+    "memoryTip": "Hậu tố 's' = thép sôi (CT38s)."
+  },
+  {
+    "id": 45,
+    "originalId": "Câu 52",
+    "chapter": 5,
+    "prompt": "Đặc điểm không có trong thép sôi:",
+    "options": [
+      "Thép không đúc định hình",
+      "Khó dập nguội",
+      "Thấm C không hiệu quả",
+      "Thép dễ dập"
+    ],
+    "correctIndex": 1,
+    "explanation": "Do chỉ khử oxy bằng fero-Mn nên ferit của thép sôi chứa rất ít silic (≤ 0,07%), khiến thép rất dẻo và dễ dập nguội (chứ không phải khó dập nguội).",
+    "memoryTip": "Thép sôi ít Si → rất dẻo, DỄ dập nguội (b sai: khó dập nguội)."
+  },
+  {
+    "id": 46,
+    "originalId": "Câu 9",
+    "chapter": 5,
+    "prompt": "Nguyên tố nào sau đây không tồn tại trong thép C thường?",
+    "options": [
+      "Cr",
+      "S",
+      "P",
+      "Mn"
+    ],
+    "correctIndex": 0,
+    "explanation": "Thép cacbon thường chứa Fe, C cùng các tạp chất phổ biến gồm Mn, Si, P, S; trong khi Cr là nguyên tố hợp kim chỉ được cố ý đưa vào để chế tạo thép hợp kim.",
+    "memoryTip": "Tạp chất sẵn trong thép C thường: Mn, Si, P, S (Cr là nguyên tố hợp kim)."
+  },
+  {
+    "id": 47,
+    "originalId": "Câu 67",
+    "chapter": 5,
+    "prompt": "Khi hàm lượng C trong thép tăng thì:",
+    "options": [
+      "Độ cứng của thép tăng",
+      "Độ cứng của thép giảm",
+      "Độ cứng lúc tăng lúc giảm",
+      "Độ cứng không đổi"
+    ],
+    "correctIndex": 0,
+    "explanation": "Khi tăng hàm lượng cacbon trong thép, tỷ lệ pha Xêmentit (Fe₃C) cứng và giòn tăng lên liên tục, làm độ cứng của thép tăng lên (trong khi độ dẻo và độ dai giảm).",
+    "memoryTip": "C tăng → tỷ lệ Fe₃C tăng → độ cứng tăng (dẻo, dai giảm)."
+  },
+  {
+    "id": 48,
+    "originalId": "Câu 83",
+    "chapter": 5,
+    "prompt": "Thép hợp kim là loại thép có chứa các nguyên tố có lợi với lượng nhất định đủ lớn để làm thay đổi tổ chức và cải thiện tính chất (cơ, lý, hóa):",
+    "options": [
+      "Mn ≤ 0,5 ÷ 0,8%",
+      "Mn ≤ 0,05 ÷ 0,2%",
+      "Mn ≥ 0,8 ÷ 1,0%",
+      "Mn ≤ 0,8 ÷ 1,0%"
+    ],
+    "correctIndex": 2,
+    "explanation": "Để phân biệt với tạp chất có sẵn trong thép cacbon thông thường, Mangan (Mn) chỉ được tính là nguyên tố hợp kim khi hàm lượng đạt ngưỡng từ 0,8 ÷ 1,0% trở lên.",
+    "memoryTip": "Mn được tính là nguyên tố hợp kim khi Mn ≥ 0,8–1,0%."
+  },
+  {
+    "id": 49,
+    "originalId": "Câu 1",
+    "chapter": 5,
+    "prompt": "Đặc điểm nào sau đây là của thép hợp kim?",
+    "options": [
+      "Đường cong chữ “C” dịch sang trái so với thép C",
+      "Độ bền thấp hơn thép C",
+      "Giá rẻ hơn thép C",
+      "Độ bền cao hơn thép C"
+    ],
+    "correctIndex": 3,
+    "explanation": "Nhờ các nguyên tố hợp kim hòa tan vào dung dịch rắn và tạo cácbit nên thép hợp kim có độ bền cao hơn hẳn thép cacbon; đồng thời đường cong chữ 'C' dịch sang phải (nên phương án a sai).",
+    "memoryTip": "Thép hợp kim: độ bền cao hơn, đường cong chữ C dịch sang PHẢI."
+  },
+  {
+    "id": 50,
+    "originalId": "Câu 84",
+    "chapter": 5,
+    "prompt": "Ảnh hưởng của bốn nguyên tố chủ yếu (Mn, Cr, Si, Ni) đến độ cứng của F như hình vẽ (Hình 4.4a):",
+    "options": [
+      "Cr làm tăng rất mạnh độ cứng của F",
+      "Si làm tăng rất mạnh độ cứng của F",
+      "Ni làm tăng rất mạnh độ cứng của F",
+      "Mn làm tăng rất mạnh độ cứng của F"
+    ],
+    "correctIndex": 3,
+    "explanation": "Theo đồ thị Hình 4.4a giáo trình, cả Mn và Si đều làm tăng rất mạnh độ cứng HB của Ferit so với Ni và Cr; trong đó đường Mn dốc nhất và đạt cực đại 220 HB sớm nhất tại hàm lượng 4%.",
+    "memoryTip": "Đồ thị 4.4a: Mn dốc nhất (220 HB tại 4%); Si cũng tăng mạnh tương đương.",
+    "note": "Lưu ý từ PDF: Si cũng làm tăng mạnh độ cứng của F gần tương đương Mn (Hình 4.4a giáo trình)."
+  },
+  {
+    "id": 51,
+    "originalId": "Câu 90 (Phân loại)",
+    "chapter": 5,
+    "prompt": "Phân loại thép hợp kim theo công dụng:",
+    "options": [
+      "Thép hợp kim kết cấu, thép hợp kim dụng cụ, thép hợp kim đặc biệt",
+      "Thép hợp kim thấp, trung bình, cao",
+      "Thép có một hay nhiều nguyên tố hợp kim",
+      "Thép họ Peclit, Mactenxit, Austenit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Phân loại theo công dụng gồm 3 nhóm trên; còn (b) là phân loại theo tổng lượng nguyên tố hợp kim, (d) là phân loại theo tổ chức tế vi ở trạng thái cân bằng/thường hóa.",
+    "memoryTip": "Theo công dụng: kết cấu · dụng cụ · đặc biệt."
+  },
+  {
+    "id": 52,
+    "originalId": "Câu 95",
+    "chapter": 5,
+    "prompt": "Thép chế tạo máy có cơ tính tổng hợp cao là:",
+    "options": [
+      "Giới hạn chảy hoặc giới hạn đàn hồi cao, độ dai va đập cao, giới hạn mỏi cao, tính chống mài mòn cao ở bề mặt",
+      "Tính gia công áp lực tốt",
+      "Tính gia công cắt tốt",
+      "Khả năng nhiệt luyện tốt"
+    ],
+    "correctIndex": 0,
+    "explanation": "Các chi tiết máy làm việc chịu tải trọng phức tạp (va đập, uốn, xoắn, ma sát) nên đòi hỏi sự kết hợp đồng thời các chỉ tiêu cơ tính trên; còn b, c, d là các tính công nghệ.",
+    "memoryTip": "Cơ tính tổng hợp thép máy: σc/σđh, aₖ, giới hạn mỏi, chống mài mòn bề mặt."
+  },
+  {
+    "id": 53,
+    "originalId": "Câu 99",
+    "chapter": 5,
+    "prompt": "Có 4 nhóm thép kết cấu với các đặc điểm khác nhau về thành phần C, hợp kim, chế độ nhiệt luyện và công dụng:",
+    "options": [
+      "Thép kết cấu có công dụng riêng: thép lá, thép tấm, thép dễ cắt, thép làm ổ lăn",
+      "Thép đàn hồi: %C thấp (dẻo, dai) để đạt độ bền cao phải tôi + ram thấp, muốn đạt độ cứng bề mặt cao trước đó phải đem thấm C",
+      "Thép hóa tốt: %C tương đối cao (kém dẻo, khá cứng, rất đàn hồi) để nâng cao tính đàn hồi phải tôi + ram trung bình",
+      "Thép thấm C: %C trung bình (tương đối dẻo, dai, bền) để nâng cao cơ tính phải tôi + ram cao, để bề mặt chịu mài mòn phải tôi bề mặt"
+    ],
+    "correctIndex": 0,
+    "explanation": "Các phương án b, c, d đều bị tráo tên nhóm thép: mô tả ở (b) là của thép thấm cacbon, mô tả ở (c) là của thép đàn hồi, và mô tả ở (d) là của thép hóa tốt.",
+    "memoryTip": "Nhớ cặp đúng: thấm C (%C thấp) · hóa tốt (%C TB) · đàn hồi (%C cao)."
+  },
+  {
+    "id": 54,
+    "originalId": "Câu 39",
+    "chapter": 5,
+    "prompt": "Thép OL Cr 0,6 có hàm lượng %Cr là:",
+    "options": [
+      "1%",
+      "1,2%",
+      "0,6%",
+      "0,8%"
+    ],
+    "correctIndex": 2,
+    "explanation": "Trong ký hiệu thép ổ lăn (OL) theo tiêu chuẩn Việt Nam, con số đứng ngay sau ký hiệu nguyên tố hóa học chỉ hàm lượng phần trăm (%) trung bình của nguyên tố đó (Cr = 0,6%).",
+    "memoryTip": "Số sau ký hiệu nguyên tố trong thép OL = % nguyên tố đó (Cr 0,6 → 0,6% Cr)."
+  },
+  {
+    "id": 55,
+    "originalId": "Câu 5",
+    "chapter": 5,
+    "prompt": "Hãy chọn một trong các loại thép sau đây để chế tạo lò xo:",
+    "options": [
+      "65Si2Mn",
+      "20SiMn",
+      "SKF (Thụy Điển)",
+      "P18 (Nga)"
+    ],
+    "correctIndex": 0,
+    "explanation": "65Si2Mn là thép kết cấu đàn hồi điển hình (0,65% C, hợp kim hóa bằng Si và Mn) có giới hạn đàn hồi cao, chuyên dùng chế tạo lò xo, nhíp.",
+    "memoryTip": "Thép lò xo điển hình: 65Si2Mn (0,65% C + Si, Mn)."
+  },
+  {
+    "id": 56,
+    "originalId": "Câu 79",
+    "chapter": 5,
+    "prompt": "Đặc điểm nào sau đây cần với thép lò xo?",
+    "options": [
+      "Giới hạn mỏi cao",
+      "Độ dãn dài lớn",
+      "Độ bền thấp",
+      "Giới hạn đàn hồi thấp"
+    ],
+    "correctIndex": 0,
+    "explanation": "Thép lò xo làm việc dưới tải trọng thay đổi lặp đi lặp lại theo chu kỳ nên cần giới hạn đàn hồi cao và giới hạn mỏi cao để tránh bị mỏi, chùng hoặc nứt gãy.",
+    "memoryTip": "Lò xo chịu tải chu kỳ → cần giới hạn đàn hồi & giới hạn mỏi cao."
+  },
+  {
+    "id": 57,
+    "originalId": "Câu 81",
+    "chapter": 5,
+    "prompt": "Chọn thép làm bánh răng:",
+    "options": [
+      "Dễ cắt gọt",
+      "Thép chịu mài mòn tốt",
+      "Thép dễ dát mỏng",
+      "Thép chịu va đập kém"
+    ],
+    "correctIndex": 1,
+    "explanation": "Bánh răng làm việc trong điều kiện ăn khớp chịu ma sát và ứng suất tiếp xúc lớn, nên vật liệu chế tạo cần có khả năng chịu mài mòn tốt ở bề mặt (kết hợp độ bền, độ dai của lõi).",
+    "memoryTip": "Bánh răng chịu ma sát/tiếp xúc lớn → cần chịu mài mòn tốt."
+  },
+  {
+    "id": 58,
+    "originalId": "Câu 16",
+    "chapter": 5,
+    "prompt": "Khái niệm thép bền nóng:",
+    "options": [
+      "Thép bị oxi hóa bề mặt khi làm việc ở nhiệt độ cao",
+      "Thép không bị oxi hóa bề mặt khi làm việc ở nhiệt độ cao",
+      "Thép có độ bền tăng khi làm việc ở nhiệt độ cao",
+      "Thép có độ bền giảm khi làm việc ở nhiệt độ cao"
+    ],
+    "correctIndex": 1,
+    "explanation": "Thép làm việc ở nhiệt độ cao (thép bền nóng/chịu nóng) phải có khả năng chống oxi hóa bề mặt và duy trì được cơ tính ở nhiệt độ cao.",
+    "memoryTip": "Thép bền nóng: không bị oxi hóa bề mặt và giữ cơ tính ở nhiệt độ cao."
+  },
+  {
+    "id": 59,
+    "originalId": "Câu 60",
+    "chapter": 5,
+    "prompt": "Chọn thép làm búa:",
+    "options": [
+      "CD90A",
+      "C80",
+      "CD90",
+      "CCT60"
+    ],
+    "correctIndex": 0,
+    "explanation": "CD90A là thép cacbon dụng cụ (~0,90% C) có ký hiệu A biểu thị thép chất lượng cao (tạp chất P, S ≤ 0,025%), giúp tăng độ dai va đập và chống nứt vỡ khi chịu va đập liên tục như đầu búa.",
+    "memoryTip": "Thép làm búa: CD90A (chữ 'A' = chất lượng cao, ít P/S, dai hơn)."
+  },
+  {
+    "id": 60,
+    "originalId": "Câu 63",
+    "chapter": 5,
+    "prompt": "Yêu cầu quan trọng nhất của vật liệu làm dao là?",
+    "options": [
+      "Độ đàn hồi cao gấp nhiều lần độ cứng phôi",
+      "Độ cứng cao gấp nhiều lần độ cứng của phôi",
+      "Độ bền cao gấp nhiều lần độ bền phôi",
+      "Độ dẻo dai cao gấp nhiều lần độ dẻo dai phôi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Điều kiện tiên quyết để lưỡi dao cắt gọt được vật liệu là độ cứng của dao phải lớn hơn độ cứng phôi nhiều lần (thường ≥ 60 HRC khi gia công thép, gang thông thường).",
+    "memoryTip": "Điều kiện tiên quyết của dao cắt: độ cứng cao gấp nhiều lần phôi."
+  },
+  {
+    "id": 61,
+    "originalId": "Câu 161",
+    "chapter": 5,
+    "prompt": "Lý do sử dụng thép Cacbon dụng cụ dùng làm dụng cụ cắt ở tốc độ cắt thấp? (Dạng 1: hỏi nguyên nhân giới hạn tốc độ)",
+    "options": [
+      "Độ thấm tôi cao",
+      "Dễ kéo dài",
+      "Dễ chế tạo",
+      "Độ bền nóng thấp"
+    ],
+    "correctIndex": 3,
+    "explanation": "Thép dụng cụ cacbon chỉ duy trì được độ cứng cao ở nhiệt độ dưới 200 – 250°C (độ bền nóng thấp); nếu cắt ở tốc độ cao, nhiệt ma sát làm dao bị ram mềm và mất khả năng cắt.",
+    "memoryTip": "Thép C dụng cụ cắt tốc độ thấp do ĐỘ BỀN NÓNG thấp (< 200–250°C)."
+  },
+  {
+    "id": 62,
+    "originalId": "Câu 66",
+    "chapter": 5,
+    "prompt": "Lý do sử dụng thép Cacbon dụng cụ dùng làm dụng cụ cắt ở tốc độ cắt thấp? (Dạng 2: hỏi ưu điểm khi chọn làm dao)",
+    "options": [
+      "Độ cứng rất cao.",
+      "Độ bền nóng cao.",
+      "Độ bền uốn cao.",
+      "Dễ biến dạng nóng."
+    ],
+    "correctIndex": 0,
+    "explanation": "Thép cacbon dụng cụ sau tôi và ram thấp đạt độ cứng rất cao (> 60 HRC) nên đủ cứng để cắt gọt, nhưng chỉ dùng được ở tốc độ cắt thấp (5–10 m/phút) do độ bền nóng kém.",
+    "memoryTip": "Ưu điểm thép C dụng cụ: độ cứng rất cao (> 60 HRC sau tôi + ram thấp)."
+  },
+  {
+    "id": 63,
+    "originalId": "Câu 125",
+    "chapter": 5,
+    "prompt": "Nguyên tố nào sau đây hay có mặt trong thép làm dụng cụ cắt gọt?",
+    "options": [
+      "Si",
+      "Mn",
+      "Cr",
+      "Fe"
+    ],
+    "correctIndex": 2,
+    "explanation": "Crom (Cr) là nguyên tố hợp kim phổ biến trong hầu hết thép dụng cụ cắt gọt (kể cả thép gió ~4% Cr) nhằm tăng mạnh độ thấm tôi và tạo cácbit tăng độ cứng, tính chống mài mòn.",
+    "memoryTip": "Cr trong thép dao cắt (~4%) → tăng độ thấm tôi và tạo cacbit cứng."
+  },
+  {
+    "id": 64,
+    "originalId": "Câu 122",
+    "chapter": 5,
+    "prompt": "Nguyên tố nào sau đây hay có mặt trong thép làm dụng cụ cắt gọt?",
+    "options": [
+      "Mn",
+      "W",
+      "Ca",
+      "Si"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vonfram (W) là nguyên tố tạo cácbit hợp kim chủ đạo trong các loại thép dụng cụ cắt gọt (đặc biệt là thép gió), giúp nâng cao độ cứng, tính chống mài mòn và tính cứng nóng.",
+    "memoryTip": "W trong thép dao cắt → tạo cacbit cứng, tăng tính cứng nóng."
+  },
+  {
+    "id": 65,
+    "originalId": "Câu 35",
+    "chapter": 5,
+    "prompt": "Trong các thép sau thép nào là thép gió?",
+    "options": [
+      "90 Cr Si",
+      "P18",
+      "12 Cr Ni3A",
+      "100Cr 12"
+    ],
+    "correctIndex": 1,
+    "explanation": "P18 là ký hiệu thép gió theo tiêu chuẩn Nga (ΓOCT), chứa khoảng 18% W, tương đương mác 80W18Cr4V của TCVN dùng làm dao cắt năng suất cao.",
+    "memoryTip": "P18 (ΓOCT Nga, ~18% W) = thép gió (tương đương 80W18Cr4V TCVN)."
+  },
+  {
+    "id": 66,
+    "originalId": "Câu 19",
+    "chapter": 5,
+    "prompt": "Thép gió là loại thép có:",
+    "options": [
+      "Thành phần Si cao",
+      "Thành phần Cr cao",
+      "Thành phần Ni cao",
+      "Thành phần W cao"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vonfram (W) là nguyên tố hợp kim quan trọng nhất trong thép gió (hàm lượng tới 18%, ví dụ mác P18 hay 80W18Cr4V), quyết định tính cứng nóng cao (~600–650°C).",
+    "memoryTip": "Đặc trưng thép gió: hàm lượng Vonfram (W) rất cao (cứng nóng 600–650°C)."
+  },
+  {
+    "id": 67,
+    "originalId": "Câu 166",
+    "chapter": 5,
+    "prompt": "Thép 80W18Cr4V có hàm lượng % nguyên tố C là?",
+    "options": [
+      "C = 0,8",
+      "C = 8",
+      "C = 0,08",
+      "C = 80"
+    ],
+    "correctIndex": 0,
+    "explanation": "Theo quy ước TCVN, hai chữ số đầu tiên chỉ hàm lượng cacbon trung bình tính theo phần vạn: 80/10.000 = 0,8% C.",
+    "memoryTip": "2 số đầu TCVN / 100 = %C → 80W18Cr4V có 0,8% C."
+  },
+  {
+    "id": 68,
+    "originalId": "Câu 54",
+    "chapter": 5,
+    "prompt": "Thép 80W18Cr4V có hàm lượng Cr là?",
+    "options": [
+      "Cr ≤ 4 %",
+      "Cr ≥ 4 %",
+      "Cr = 0,4 %",
+      "Cr = 4 %"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trong ký hiệu thép hợp kim theo TCVN, chữ số đứng ngay sau ký hiệu nguyên tố hợp kim biểu thị trực tiếp hàm lượng phần trăm trung bình của nguyên tố đó (Cr4 tương ứng Cr = 4%).",
+    "memoryTip": "Số đứng ngay sau Cr = %Cr → Cr4 nghĩa là Cr = 4%."
+  },
+  {
+    "id": 69,
+    "originalId": "Câu 165",
+    "chapter": 5,
+    "prompt": "Thép 80W18Cr4V có hàm lượng % các nguyên tố hợp kim là?",
+    "options": [
+      "W = 1,8; V = 1; Fe = 80",
+      "Cr = 0,4; W = 0,18; C = 8",
+      "V = 1; Cr = 4; C = 0,8",
+      "Cr = 4; V = 1; W = 18"
+    ],
+    "correctIndex": 3,
+    "explanation": "Câu hỏi hỏi riêng các nguyên tố hợp kim (không tính C và Fe). Trong mác 80W18Cr4V: W = 18%, Cr = 4%, V ≈ 1% (khi ≤ 1% không ghi số), còn 80 là 0,80% C.",
+    "memoryTip": "Nguyên tố hợp kim (không tính C, Fe): W = 18, Cr = 4, V ≈ 1."
+  },
+  {
+    "id": 70,
+    "originalId": "Câu 167",
+    "chapter": 5,
+    "prompt": "Thép 85W6Mo5Cr4V có hàm lượng W là?",
+    "options": [
+      "W = 0,6%",
+      "W = 0,85%",
+      "W = 85%",
+      "W = 6%"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trong ký hiệu thép hợp kim, chữ số đứng ngay sau ký hiệu nguyên tố hợp kim chỉ hàm lượng % của nguyên tố đó (W = 6%, Mo = 5%, Cr = 4%), còn số 85 đầu tiên chỉ hàm lượng cacbon 0,85%.",
+    "memoryTip": "85W6Mo5Cr4V: C = 0,85% · W = 6% · Mo = 5% · Cr = 4% · V ≈ 1%."
+  },
+  {
+    "id": 71,
+    "originalId": "Câu 45",
+    "chapter": 5,
+    "prompt": "Thép gió có hàm lượng Cr là?",
+    "options": [
+      "Cr = 0,004%",
+      "Cr = 4%",
+      "Cr = 0,04%",
+      "Cr = 0,4%"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hầu hết các mác thép gió tiêu chuẩn đều chứa khoảng 4% Cr (3,8 – 4,4% Cr) nhằm đảm bảo độ thấm tôi rất cao (tôi thấu tiết diện lớn khi làm nguội trong dầu hoặc không khí).",
+    "memoryTip": "Hầu hết thép gió tiêu chuẩn đều có ~4% Cr (tăng độ thấm tôi)."
+  },
+  {
+    "id": 72,
+    "originalId": "Câu 43",
+    "chapter": 5,
+    "prompt": "Thép gió có hàm lượng Mo là?",
+    "options": [
+      "Mo = 4% - 5%",
+      "Mo = 0,4% - 0,5%",
+      "Mo = 0,004% - 0,005%",
+      "Mo = 0,04% - 0,05%"
+    ],
+    "correctIndex": 0,
+    "explanation": "Trong thép gió hợp kim hóa bằng Molipđen (như dòng 85W6Mo5Cr4V2), Mo được đưa vào với hàm lượng khoảng 4% – 5% để thay thế bớt Vonfram (1% Mo thay được ~1,5% W).",
+    "memoryTip": "Thép gió Molipđen: Mo = 4–5% (thay thế một phần W)."
+  },
+  {
+    "id": 73,
+    "originalId": "Câu 46",
+    "chapter": 5,
+    "prompt": "Thép gió có hàm lượng V là?",
+    "options": [
+      "V = 0,1% - 0,5%",
+      "V = 0,01% - 0,05%",
+      "V = 1% - 5%",
+      "V = 10% - 50%"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mọi loại thép gió đều chứa ít nhất 1–2% V để tạo cácbit VC rất cứng tăng chống mài mòn và giữ hạt nhỏ; tuy nhiên nếu vượt quá 5% V sẽ làm xấu tính chống mài mòn và khó mài.",
+    "memoryTip": "Thép gió luôn chứa V = 1–5% (tạo cacbit VC cực cứng, giữ hạt nhỏ)."
+  },
+  {
+    "id": 74,
+    "originalId": "Câu 33",
+    "chapter": 6,
+    "prompt": "Người ta thường chọn gang gần vùng cùng tinh để đúc vì gang:",
+    "options": [
+      "Có tính chống ăn mòn cao",
+      "Có độ cứng cao",
+      "Có nhiệt độ nóng chảy thấp",
+      "Có tính chống mài mòn cao"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ở gần thành phần cùng tinh (~4,3% C), hợp kim Fe–C có nhiệt độ nóng chảy thấp nhất (khoảng 1147°C), độ chảy loãng cao nên dễ nấu luyện và điền đầy khuôn đúc phức tạp.",
+    "memoryTip": "Gang gần cùng tinh (~4,3% C) có nhiệt độ nóng chảy thấp nhất (~1147°C)."
+  },
+  {
+    "id": 75,
+    "originalId": "Câu 43",
+    "chapter": 6,
+    "prompt": "Trong gang cầu phần lớn cacbon nằm ở dạng tự do graphit có dạng:",
+    "options": [
+      "Cầu",
+      "Tấm thẳng",
+      "Tấm cong",
+      "Cụm"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gang cầu có graphit thu gọn thành dạng hình cầu nhờ biến tính bằng Mg hoặc Ce; còn graphit dạng tấm là của gang xám và dạng cụm là của gang dẻo.",
+    "memoryTip": "Graphit: Xám = tấm · Cầu = cầu (biến tính Mg/Ce) · Dẻo = cụm."
+  },
+  {
+    "id": 76,
+    "originalId": "Câu 30",
+    "chapter": 6,
+    "prompt": "Chế tạo gang dẻo theo phương pháp nào?",
+    "options": [
+      "Khử bỏ P và S.",
+      "Ủ gang trắng.",
+      "Nhiệt luyện gang xám.",
+      "Làm nhỏ hạt C."
+    ],
+    "correctIndex": 1,
+    "explanation": "Gang dẻo được chế tạo bằng cách ủ dài hạn vật đúc gang trắng ở nhiệt độ cao để Xêmentit phân hóa thành graphit dạng cụm bông, giúp tăng mạnh độ dẻo và độ dai.",
+    "memoryTip": "Gang dẻo được chế tạo bằng cách Ủ GANG TRẮNG dài hạn."
+  },
+  {
+    "id": 77,
+    "originalId": "Câu 137",
+    "chapter": 6,
+    "prompt": "Đâu là số liệu của gang xám GX40-60 (Theo TCVN)?",
+    "options": [
+      "Giới hạn bền kéo 4 kg/mm² và bền nén 6 kg/mm²",
+      "Giới hạn bền kéo 40 kg/m² và bền uốn 60 kg/m²",
+      "Giới hạn bền kéo là 40 kg/mm² và giới hạn bền uốn 60 kg/mm²",
+      "Giới hạn bền kéo 40 kg/cm² và bền uốn 60 kg/cm²"
+    ],
+    "correctIndex": 2,
+    "explanation": "Theo TCVN, ký hiệu gang xám GX xx-yy cho biết giới hạn bền kéo tối thiểu (xx = 40 kG/mm²) và giới hạn bền uốn tối thiểu (yy = 60 kG/mm²).",
+    "memoryTip": "GX xx-yy (TCVN): xx = bền kéo (40 kg/mm²), yy = bền uốn (60 kg/mm²)."
+  },
+  {
+    "id": 78,
+    "originalId": "Câu 152",
+    "chapter": 6,
+    "prompt": "Nếu ký hiệu của gang cho biết giới hạn bền kéo: 21 Kg/mm², giới hạn bền uốn 40 Kg/mm² thì đó là:",
+    "options": [
+      "Cả a và b",
+      "GX 21 - 40",
+      "CЧ 21 - 40",
+      "GC 21 - 40"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cả hai đều là ký hiệu gang xám có σₖ ≥ 21 kG/mm² và σᵤ ≥ 40 kG/mm² (GX 21-40 theo TCVN và CЧ 21-40 theo ΓOCT 1412-70 của Nga).",
+    "memoryTip": "GX 21-40 (TCVN) ≡ СЧ 21-40 (ΓOCT Nga) → bền kéo 21, bền uốn 40 kg/mm².",
+    "note": "Lưu ý từ PDF về lỗi đảo phương án trên LMS: chọn ý 'Cả GX 21-40 và СЧ 21-40'."
+  },
+  {
+    "id": 79,
+    "originalId": "Câu 78",
+    "chapter": 6,
+    "prompt": "Thân và nắp hộp được đúc từ:",
+    "options": [
+      "Gang xám",
+      "Thép hợp kim",
+      "Gang cầu",
+      "Gang dẻo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gang xám dễ đúc, giá thành rẻ, có độ bền nén tốt và khả năng giảm chấn cao nên được dùng phổ biến để chế tạo thân máy, bệ máy và vỏ/nắp hộp.",
+    "memoryTip": "Thân máy, bệ máy, nắp hộp: Gang xám (dễ đúc, rẻ, giảm chấn tốt)."
+  },
+  {
+    "id": 80,
+    "originalId": "Câu 106",
+    "chapter": 6,
+    "prompt": "Vật liệu làm séc-măng động cơ đốt trong:",
+    "options": [
+      "Gang xám",
+      "Đồng",
+      "Hợp kim nhôm",
+      "Thép có C = 0,9%"
+    ],
+    "correctIndex": 0,
+    "explanation": "Séc-măng làm việc trong điều kiện ma sát trượt liên tục ở nhiệt độ cao; nhờ chứa graphit dạng tấm giúp tự bôi trơn, giảm ma sát và chống mài mòn trượt với thành xi-lanh tốt nên gang xám được lựa chọn.",
+    "memoryTip": "Séc-măng động cơ: Gang xám (graphit tấm tự bôi trơn, chống mài mòn)."
+  },
+  {
+    "id": 81,
+    "originalId": "Câu 44",
+    "chapter": 7,
+    "prompt": "Hợp kim nhôm có ưu điểm gì nổi bật nhất so với các hợp kim khác?",
+    "options": [
+      "Có khả năng chống ăn mòn cao",
+      "Có độ dẻo cao",
+      "Có độ bền cao",
+      "Có độ bền riêng cao"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hợp kim nhôm có khối lượng riêng rất nhỏ (~2,7 g/cm³) trong khi đạt độ bền cao sau hợp kim hóa và nhiệt luyện, tạo nên độ bền riêng (tỷ số độ bền/khối lượng riêng) vượt trội.",
+    "memoryTip": "Hợp kim nhôm nổi bật: khối lượng riêng nhỏ (~2,7 g/cm³) → độ bền riêng cao."
+  },
+  {
+    "id": 82,
+    "originalId": "Câu 50",
+    "chapter": 7,
+    "prompt": "Đuyra là tên gọi hợp kim nhôm hệ:",
+    "options": [
+      "Al-Zn-Mg",
+      "Al-Cu-Mg",
+      "Al-Mg",
+      "Al-Cu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Đuyra (duraluminium) là nhóm hợp kim nhôm biến dạng hóa bền bằng nhiệt luyện (tôi và hóa già) đặc trưng bởi hệ Al–Cu–Mg (hoặc Al–Cu–Mn).",
+    "memoryTip": "Đuyra (Duraluminium) = hệ Al–Cu–Mg."
+  },
+  {
+    "id": 83,
+    "originalId": "Câu 34",
+    "chapter": 7,
+    "prompt": "Hợp kim nhôm biến dạng hệ Al + Cu + Mg:",
+    "options": [
+      "Alumin",
+      "Silumin",
+      "Duramin",
+      "Dura"
+    ],
+    "correctIndex": 2,
+    "explanation": "Trong bộ đề thi môn học, Duramin (phiên âm tiếng Việt là đuyra) là tên gọi chuẩn của họ hợp kim nhôm biến dạng hóa bền thuộc hệ Al–Cu–Mg; còn Silumin là hợp kim nhôm đúc hệ Al–Si.",
+    "memoryTip": "Al + Cu + Mg (biến dạng) = Duramin; Al–Si (đúc) = Silumin."
+  },
+  {
+    "id": 84,
+    "originalId": "Câu 47",
+    "chapter": 7,
+    "prompt": "Hóa già tự nhiên của AlCu4Mg1:",
+    "options": [
+      "Độ bền tăng, độ dẻo tăng đáng kể",
+      "Độ bền tăng, độ dẻo giảm một ít",
+      "Độ bền giảm, độ dẻo tăng",
+      "Không đổi"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hợp kim đuyra sau khi tôi tạo dung dịch rắn quá bão hòa và giữ lâu ở nhiệt độ phòng sẽ xảy ra hóa già tự nhiên: các pha hóa bền nhỏ mịn tiết ra cản trở lệch, làm độ bền tăng và độ dẻo giảm một ít.",
+    "memoryTip": "Hóa già tự nhiên Đuyra: độ bền tăng, độ dẻo giảm một ít."
+  },
+  {
+    "id": 85,
+    "originalId": "Câu 42",
+    "chapter": 7,
+    "prompt": "Đồng LCuZn40Pb2 có thành phần hóa học từ mấy nguyên tố?",
+    "options": [
+      "1 nguyên tố.",
+      "2 nguyên tố.",
+      "3 nguyên tố.",
+      "4 nguyên tố."
+    ],
+    "correctIndex": 2,
+    "explanation": "Chữ 'L' đứng đầu là ký hiệu phân loại hợp kim Latông (đồng thau), không phải nguyên tố hóa học. Hợp kim này gồm 3 nguyên tố là Cu (~58%), Zn (40%) và Pb (2%).",
+    "memoryTip": "LCuZn40Pb2: 'L' là ký hiệu Latông → chỉ có 3 nguyên tố (Cu, Zn, Pb)."
+  },
+  {
+    "id": 86,
+    "originalId": "Câu 49",
+    "chapter": 7,
+    "prompt": "Người ta đưa thêm một lượng Pb vào latông để cải thiện:",
+    "options": [
+      "Khả năng chống ăn mòn",
+      "Độ bền",
+      "Tính cắt gọt",
+      "Tính dẻo"
+    ],
+    "correctIndex": 2,
+    "explanation": "Chì (Pb) hầu như không hòa tan vào nền latông mà phân bố thành các hạt mềm ở biên giới hạt, giúp phoi dễ gãy vụn, giảm mài mòn dao và làm bề mặt gia công nhẵn bóng.",
+    "memoryTip": "Thêm Pb vào latông để cải thiện TÍNH CẮT GỌT (dễ gãy phoi)."
+  },
+  {
+    "id": 87,
+    "originalId": "Câu 38",
+    "chapter": 7,
+    "prompt": "Đặc điểm nào sau đây của đồng Brông Silíc?",
+    "options": [
+      "Có khả năng từ tính và chống ăn mòn từ môi trường ngoài.",
+      "Có tính dẻo, chống mài mòn tốt.",
+      "Độ bền độ dẻo cao, có tính đúc.",
+      "Mềm dễ bị ăn mòn trong môi trường nước và không khí."
+    ],
+    "correctIndex": 2,
+    "explanation": "Đồng Brông Silíc (hợp kim Cu–Si) có độ bền cao, vẫn giữ được độ dẻo tốt, có tính đúc tốt và khả năng chống ăn mòn cao trong nước và khí quyển.",
+    "memoryTip": "Brông Silíc (Cu–Si): độ bền, độ dẻo cao và có tính đúc tốt."
+  },
+  {
+    "id": 88,
+    "originalId": "Câu 10",
+    "chapter": 7,
+    "prompt": "Magiê có màu trắng bạc, là kim loại kiềm thổ, có đặc tính:",
+    "options": [
+      "Dễ cháy",
+      "Dễ nấu luyện",
+      "Nặng",
+      "Dẻo"
+    ],
+    "correctIndex": 0,
+    "explanation": "Magiê (Mg) có ái lực hóa học rất mạnh với oxy nên rất dễ bốc cháy khi tiếp xúc không khí ở dạng lỏng hoặc bột mịn (rất nhẹ và kém dẻo vì mang mạng A3).",
+    "memoryTip": "Magiê (Mg): ái lực oxy mạnh → rất dễ cháy khi nóng chảy/bột mịn."
+  },
+  {
+    "id": 89,
+    "originalId": "Câu 21",
+    "chapter": 7,
+    "prompt": "Yêu cầu đối với hợp kim làm ổ trượt:",
+    "options": [
+      "Có hệ số ma sát lớn với bề mặt trục",
+      "Cứng hơn trục",
+      "Chịu được áp lực trung bình",
+      "Có hệ số ma sát nhỏ với bề mặt trục"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bạc lót ổ trượt (hợp kim babit, đồng thanh...) cần có hệ số ma sát nhỏ với ngõng trục để giảm tổn thất công suất, hạn chế phát nhiệt và chống mài mòn bề mặt trục thép.",
+    "memoryTip": "Hợp kim ổ trượt: hệ số ma sát NHỎ với bề mặt trục."
+  },
+  {
+    "id": 90,
+    "originalId": "Câu 22",
+    "chapter": 8,
+    "prompt": "Trình tự chế tạo vật liệu bột: 1) Trộn, 2) Tạo bột, 3) Thiêu kết, 4) Tạo hình:",
+    "options": [
+      "2-1-4-3",
+      "1-2-3-4",
+      "1-2-4-3",
+      "2-1-3-4"
+    ],
+    "correctIndex": 0,
+    "explanation": "Quy trình công nghệ luyện kim bột gồm 4 bước tuần tự: Tạo bột (2) → Trộn đều bột (1) → Tạo hình/ép (4) → Thiêu kết ở nhiệt độ cao (3).",
+    "memoryTip": "Luyện kim bột: Tạo bột (2) → Trộn (1) → Tạo hình (4) → Thiêu kết (3)."
+  },
+  {
+    "id": 91,
+    "originalId": "Câu 10",
+    "chapter": 8,
+    "prompt": "Hợp kim cứng có những đặc điểm gì?",
+    "options": [
+      "Chịu nhiệt tốt.",
+      "Biến dạng tốt.",
+      "Dẫn nhiệt tốt.",
+      "Dẫn điện tốt."
+    ],
+    "correctIndex": 0,
+    "explanation": "Hợp kim cứng có độ cứng rất cao và đặc biệt là tính cứng nóng (chịu nhiệt) đạt tới 800–1000°C, nhưng lại giòn nên khả năng biến dạng dẻo và độ dẫn nhiệt đều kém.",
+    "memoryTip": "Hợp kim cứng: chịu nhiệt (cứng nóng) rất tốt (800–1000°C)."
+  },
+  {
+    "id": 92,
+    "originalId": "Câu 30",
+    "chapter": 8,
+    "prompt": "Hợp kim cứng:",
+    "options": [
+      "Hợp kim cứng có độ cứng rất cao nhưng tính cứng nóng kém",
+      "Hợp kim cứng không thể chế tạo các lưỡi dao với hình dáng phức tạp",
+      "Hợp kim cứng có thể chế tạo các lưỡi dao với hình dáng phức tạp",
+      "Hợp kim cứng có độ cứng rất cao nhưng tính chống mài mòn nhỏ"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hợp kim cứng được chế tạo bằng luyện kim bột (ép và thiêu kết), rất cứng và giòn nên không thể rèn hay gia công cắt tạo hình dáng phức tạp, thường chỉ chế tạo thành mảnh dao đơn giản gắn lên thân thép.",
+    "memoryTip": "Cứng, giòn, ép thiêu kết → không thể tạo lưỡi dao hình dáng phức tạp."
+  },
+  {
+    "id": 93,
+    "originalId": "Câu 19",
+    "chapter": 8,
+    "prompt": "Trong các vật liệu sau đâu là hợp kim cứng 1 cacbit?",
+    "options": [
+      "T5K10",
+      "T30 K4",
+      "T14K8",
+      "BK10"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hợp kim cứng nhóm BK (gồm WC + Co) là nhóm 1 cacbit (BK10 chứa 90% WC và 10% Co). Các mác T5K10, T30K4, T14K8 thuộc nhóm TK (2 cacbit: WC + TiC + Co).",
+    "memoryTip": "1 cacbit = nhóm BK (WC + Co) → ví dụ BK10."
+  },
+  {
+    "id": 94,
+    "originalId": "Câu 15",
+    "chapter": 8,
+    "prompt": "Hãy chọn một trong các loại dao hợp kim cứng sau đây để tiện thô:",
+    "options": [
+      "BK8",
+      "BK3",
+      "BK2",
+      "WCCo2"
+    ],
+    "correctIndex": 0,
+    "explanation": "BK8 chứa 8% Co và 92% WC; hàm lượng Coban cao giúp dao có độ bền và khả năng chịu va đập tốt hơn hẳn BK2, BK3 (chỉ dùng tiện tinh), nên chuyên dùng để tiện thô gang và vật liệu giòn.",
+    "memoryTip": "BK8 (8% Co, dai hơn BK2/BK3) → dùng TIỆN THÔ gang/vật liệu giòn."
+  },
+  {
+    "id": 95,
+    "originalId": "Câu 2",
+    "chapter": 8,
+    "prompt": "Đâu là hợp kim cứng 2 cacbit?",
+    "options": [
+      "T10K10",
+      "80Ti2W3",
+      "BK8",
+      "90CrW"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ký hiệu nhóm TK (như T10K10) là hợp kim cứng 2 cacbit gồm WC + TiC + Co (10% TiC, 10% Co, 80% WC). BK8 là nhóm 1 cacbit; các mác còn lại là ký hiệu thép.",
+    "memoryTip": "2 cacbit = nhóm TK (WC + TiC + Co) → ví dụ T10K10."
+  },
+  {
+    "id": 96,
+    "originalId": "Câu 16",
+    "chapter": 8,
+    "prompt": "Hợp kim cứng T15K6 có:",
+    "options": [
+      "6% WC",
+      "15% WC",
+      "21% WC",
+      "79% WC"
+    ],
+    "correctIndex": 3,
+    "explanation": "Trong ký hiệu nhóm 2 cacbit T15K6, có 15% TiC và 6% Co, phần còn lại là Vonfram cacbit với hàm lượng 100% - (15% + 6%) = 79% WC.",
+    "memoryTip": "T15K6: 15% TiC + 6% Co → còn lại 100 − 21 = 79% WC."
+  },
+  {
+    "id": 97,
+    "originalId": "Câu 32",
+    "chapter": 8,
+    "prompt": "Độ cứng nóng của hợp kim cứng hai cacbit đạt:",
+    "options": [
+      "(900 - 1000)°C",
+      "(700 - 900)°C",
+      "(1000 - 1100)°C",
+      "(500 - 700)°C"
+    ],
+    "correctIndex": 0,
+    "explanation": "Theo tài liệu hợp kim cứng, nhóm hai cacbit (nhóm TK: WC + TiC + Co) có tính cứng nóng đạt tới 900–1000°C, cho phép cắt gọt thép ở tốc độ cao.",
+    "memoryTip": "Độ cứng nóng HKC 2 cacbit (TK) = (900–1000)°C."
+  },
+  {
+    "id": 98,
+    "originalId": "Câu 27",
+    "chapter": 8,
+    "prompt": "Hợp kim cứng ba cacbit là:",
+    "options": [
+      "TiC + TaC + Fe₃C + Co",
+      "WC + TiC + Fe₃C + Co",
+      "WC + TiC + TaC + Co",
+      "WC + TaC + Fe₃C + Co"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hợp kim cứng nhóm 3 cacbit (nhóm TTK) được chế tạo bằng phương pháp luyện kim bột gồm 3 pha cacbit (WC, TiC, TaC) liên kết với chất dính kết là Coban (Co).",
+    "memoryTip": "HKC 3 cacbit (TTK) = WC + TiC + TaC + Co."
+  }
+]

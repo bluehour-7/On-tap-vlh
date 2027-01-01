@@ -32,7 +32,6 @@ interface QuestionCardProps {
   onMarkMastered?: () => void;
   sequenceNumber?: number;
   totalInSet?: number;
-  aiAvailable?: boolean;
   aiEnabled?: boolean;
   hideAnswerInSheet?: boolean;
   onRevealSheetAnswer?: () => void;
@@ -55,7 +54,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   onMarkMastered,
   sequenceNumber,
   totalInSet,
-  aiAvailable = false,
   aiEnabled = true,
   hideAnswerInSheet = false,
   onRevealSheetAnswer,
@@ -370,15 +368,13 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             </p>
           )}
 
-          {mode === 'practice' && (hasAnswered || showExplanation || !isGradable) && (
-            <AiExplainPanel
-              key={question.id}
-              question={question}
-              userChoiceIndex={selectedOriginalIndex}
-              aiAvailable={aiAvailable}
-              aiEnabled={aiEnabled}
-            />
-          )}
+          <AiExplainPanel
+            key={question.id}
+            question={question}
+            displayOptions={displayOptions}
+            userChoiceIndex={selectedOriginalIndex}
+            aiEnabled={aiEnabled}
+          />
         </div>
       )}
     </article>

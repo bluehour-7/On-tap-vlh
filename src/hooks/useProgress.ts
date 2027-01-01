@@ -137,6 +137,30 @@ export function useProgress() {
     });
   }, []);
 
+  const resetWrongQuestions = useCallback((questionIds: number[]) => {
+    const idSet = new Set(questionIds);
+    if (idSet.size === 0) return;
+    setProgress((prev) => {
+      const nextStats = { ...prev.stats };
+      for (const qid of idSet) {
+        delete nextStats[qid];
+      }
+      const nextMastered = prev.masteredIds.filter((id) => !idSet.has(id));
+      const nextWrong = [...prev.wrongIds];
+      for (const qid of idSet) {
+        if (!nextWrong.includes(qid)) {
+          nextWrong.push(qid);
+        }
+      }
+      return {
+        ...prev,
+        stats: nextStats,
+        masteredIds: nextMastered,
+        wrongIds: nextWrong,
+      };
+    });
+  }, []);
+
   const updateSettings = useCallback((patch: Partial<AppSettings>) => {
     setProgress((prev) => ({
       ...prev,
@@ -172,6 +196,7 @@ export function useProgress() {
     progress,
     recordAnswer,
     markAsMastered,
+    resetWrongQuestions,
     toggleBookmark,
     addExamResult,
     updateSettings,

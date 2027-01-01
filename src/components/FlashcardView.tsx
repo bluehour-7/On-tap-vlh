@@ -90,11 +90,20 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({
               setIndex(0);
             }}
             aria-label="Chọn chương flashcard"
-            className="h-9 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-medium text-slate-800 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-900 focus:border-sky-500 focus:outline-none [color-scheme:light] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:[color-scheme:dark]"
           >
-            <option value="all">Tất cả 8 chương</option>
+            <option
+              value="all"
+              className="bg-white text-slate-900 dark:bg-slate-800 dark:text-slate-100"
+            >
+              Tất cả 8 chương
+            </option>
             {CHAPTERS.map((ch) => (
-              <option key={ch.id} value={ch.id}>
+              <option
+                key={ch.id}
+                value={ch.id}
+                className="bg-white text-slate-900 dark:bg-slate-800 dark:text-slate-100"
+              >
                 Chương {ch.id}: {ch.shortTitle} ({ch.count})
               </option>
             ))}

@@ -6,6 +6,30 @@
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  color-scheme: light;
+  --surface-canvas: #f8fafc;
+  --surface-card: #ffffff;
+  --surface-control: #f8fafc;
+  --surface-option: #ffffff;
+  --surface-option-checked: #e0f2fe;
+  --border-hairline: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-option-checked: #0c4a6e;
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-canvas: #020617;
+  --surface-card: #0f172a;
+  --surface-control: #1e293b;
+  --surface-option: #1e293b;
+  --surface-option-checked: #0c4a6e;
+  --border-hairline: #334155;
+  --text-primary: #f1f5f9;
+  --text-option-checked: #e0f2fe;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
@@ -17,6 +41,31 @@
   select,
   input {
     font-family: inherit;
+  }
+
+  select {
+    color-scheme: light;
+    background-color: var(--surface-control);
+    color: var(--text-primary);
+    border-color: var(--border-hairline);
+  }
+
+  .dark select {
+    color-scheme: dark;
+    background-color: var(--surface-control);
+    color: var(--text-primary);
+    border-color: var(--border-hairline);
+  }
+
+  select option,
+  select optgroup {
+    background-color: var(--surface-option);
+    color: var(--text-primary);
+  }
+
+  select option:checked {
+    background-color: var(--surface-option-checked);
+    color: var(--text-option-checked);
   }
 }
 

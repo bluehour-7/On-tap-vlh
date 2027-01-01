@@ -22,12 +22,18 @@ interface PracticeViewProps {
   initialFilter: PracticeFilter;
   customQuestionIds: number[] | null;
   customSessionTitle: string | null;
+  retryWrongTrigger: number;
+  headerHidden: boolean;
   onClearCustomSession: () => void;
-  onRecordAnswer: (questionId: number, isCorrect: boolean) => void;
+  onRecordAnswer: (
+    questionId: number,
+    isCorrect: boolean,
+    options?: { autoClearStreak?: number }
+  ) => void;
   onMarkMastered: (questionId: number) => void;
+  onResetWrongQuestions: (questionIds: number[]) => void;
   onToggleBookmark: (questionId: number) => void;
   onUpdateSettings: (patch: Partial<AppSettings>) => void;
-  aiAvailable: boolean;
 }
 
 export const PracticeView: React.FC<PracticeViewProps> = ({
@@ -36,12 +42,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   initialFilter,
   customQuestionIds,
   customSessionTitle,
+  retryWrongTrigger,
+  headerHidden,
   onClearCustomSession,
   onRecordAnswer,
   onMarkMastered,
+  onResetWrongQuestions,
   onToggleBookmark,
   onUpdateSettings,
-  aiAvailable,
 }) => {
   const [selectedChapter, setSelectedChapter] = useState<number | 'all'>(
     initialChapter
@@ -56,12 +64,55 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [showExpMap, setShowExpMap] = useState<Record<number, boolean>>({});
   const [revealedSheetIds, setRevealedSheetIds] = useState<Record<number, boolean>>({});
   const [viewLayout, setViewLayout] = useState<'single' | 'sheet'>('single');
+  const [wrongRetryIds, setWrongRetryIds] = useState<number[] | null>(null);
+  const [mobilePaletteOpen, setMobilePaletteOpen] = useState(false);
+
+  const isRetryingWrong = wrongRetryIds !== null && filter === 'wrong' && !customQuestionIds;
+
+  const startRetryWrongQuestions = (targetIds: number[]) => {
+    const uniqueIds = [...new Set(targetIds)];
+    if (uniqueIds.length === 0) return;
+
+    // Selectively reset ONLY the targeted wrong questions (never touching correct questions)
+    onResetWrongQuestions(uniqueIds);
+    setSessionAnswers((prev) => {
+      const next = { ...prev };
+      for (const id of uniqueIds) delete next[id];
+      return next;
+    });
+    setShowExpMap((prev) => {
+      const next = { ...prev };
+      for (const id of uniqueIds) delete next[id];
+      return next;
+    });
+    setRevealedSheetIds((prev) => {
+      const next = { ...prev };
+      for (const id of uniqueIds) delete next[id];
+      return next;
+    });
+    setWrongRetryIds(uniqueIds);
+    setFilter('wrong');
+    setCurrentIndex(0);
+  };
 
   useEffect(() => {
     setSelectedChapter(initialChapter);
     setFilter(initialFilter);
     setCurrentIndex(0);
+    if (initialFilter !== 'wrong' || customQuestionIds) {
+      setWrongRetryIds(null);
+    }
   }, [initialChapter, initialFilter, customQuestionIds]);
+
+  // Triggered explicitly when user clicks the top "Làm lại câu sai (N)" button
+  useEffect(() => {
+    if (retryWrongTrigger === 0) return;
+    const ids = [...progress.wrongIds];
+    if (ids.length === 0) return;
+    setSelectedChapter('all');
+    setSearchQuery('');
+    startRetryWrongQuestions(ids);
+  }, [retryWrongTrigger]);
 
   const missingCount = useMemo(
     () => QUESTIONS.filter((q) => q.missingImage).length,
@@ -85,7 +136,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       }
 
       if (filter === 'wrong') {
-        list = list.filter((q) => progress.wrongIds.includes(q.id));
+        // Keep active retry snapshot stable while user reads feedback after answering correctly
+        const sourceIds =
+          wrongRetryIds !== null ? wrongRetryIds : progress.wrongIds;
+        list = list.filter((q) => sourceIds.includes(q.id));
       } else if (filter === 'bookmarked') {
         list = list.filter((q) => progress.bookmarks.includes(q.id));
       } else if (filter === 'missing-image') {
@@ -109,6 +163,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     selectedChapter,
     filter,
     searchQuery,
+    wrongRetryIds,
     progress.wrongIds,
     progress.bookmarks,
     progress.stats,
@@ -138,7 +193,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
     setSessionAnswers((prev) => ({ ...prev, [questionId]: originalIndex }));
     const isCorrect = originalIndex === question.correctIndex;
-    onRecordAnswer(questionId, isCorrect);
+    onRecordAnswer(
+      questionId,
+      isCorrect,
+      isRetryingWrong ? { autoClearStreak: 1 } : undefined
+    );
   };
 
   const handleShuffleNow = () => {
@@ -303,14 +362,24 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 onChange={(e) => {
                   const val = e.target.value;
                   setSelectedChapter(val === 'all' ? 'all' : Number(val));
+                  setWrongRetryIds(null);
                   setCurrentIndex(0);
                 }}
                 aria-label="Lọc theo chương"
-                className="h-10 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-800 focus:border-sky-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 sm:max-w-xs"
+                className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-900 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 [color-scheme:light] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:[color-scheme:dark] sm:max-w-xs"
               >
-                <option value="all">Tất cả 8 chương (98 câu)</option>
+                <option
+                  value="all"
+                  className="bg-white text-slate-900 dark:bg-slate-800 dark:text-slate-100"
+                >
+                  Tất cả 8 chương (98 câu)
+                </option>
                 {CHAPTERS.map((ch) => (
-                  <option key={ch.id} value={ch.id}>
+                  <option
+                    key={ch.id}
+                    value={ch.id}
+                    className="bg-white text-slate-900 dark:bg-slate-800 dark:text-slate-100"
+                  >
                     Chương {ch.id}: {ch.shortTitle} ({ch.count} câu)
                   </option>
                 ))}
@@ -390,6 +459,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                     type="button"
                     onClick={() => {
                       setFilter(btn.id);
+                      setWrongRetryIds(null);
                       setCurrentIndex(0);
                     }}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors tabular-nums whitespace-nowrap shrink-0 ${
@@ -453,6 +523,83 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       </div>
 
+      {/* Wrong-questions dedicated control panel inside Câu sai filter */}
+      {!customQuestionIds && filter === 'wrong' && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50/70 px-4 py-3 dark:border-rose-900/70 dark:bg-rose-950/35 no-print">
+          <div className="space-y-0.5 text-xs sm:text-sm">
+            {isRetryingWrong ? (
+              <>
+                <p className="font-semibold text-slate-900 dark:text-slate-100">
+                  Đang làm lại {wrongRetryIds?.length ?? 0} câu sai
+                </p>
+                <p className="text-xs text-slate-600 tabular-nums dark:text-slate-300">
+                  Đã xóa kết quả cũ riêng cho các câu này. Trả lời đúng sẽ tự gỡ khỏi danh sách Câu sai (hiện còn{' '}
+                  <strong className="text-rose-700 dark:text-rose-300">
+                    {progress.wrongIds.length}
+                  </strong>{' '}
+                  câu sai).
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="font-semibold text-slate-900 dark:text-slate-100">
+                  Xem trước danh sách câu sai ({progress.wrongIds.length} câu)
+                </p>
+                <p className="text-xs text-slate-600 dark:text-slate-300">
+                  {filteredQuestions.length > 0
+                    ? 'Đang giữ nguyên trạng thái cũ để bạn xem lại. Bấm nút bên cạnh để làm mới và chọn lại từ đầu chỉ cho các câu sai này.'
+                    : 'Hiện không có câu sai nào trong phạm vi lọc này.'}
+                </p>
+              </>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {isRetryingWrong && (
+              <button
+                type="button"
+                onClick={() => {
+                  setWrongRetryIds(null);
+                  setCurrentIndex(0);
+                }}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+              >
+                <span>Kết thúc lượt làm lại</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              disabled={
+                (isRetryingWrong
+                  ? progress.wrongIds.length
+                  : filteredQuestions.length) === 0
+              }
+              onClick={() => {
+                const targetIds = isRetryingWrong
+                  ? progress.wrongIds
+                  : filteredQuestions.map((q) => q.id);
+                startRetryWrongQuestions(targetIds);
+              }}
+              className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                (isRetryingWrong
+                  ? progress.wrongIds.length
+                  : filteredQuestions.length) === 0
+                  ? 'cursor-not-allowed border border-slate-200 bg-slate-100 text-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-500'
+                  : 'bg-rose-600 text-white hover:bg-rose-700 dark:bg-rose-600 dark:hover:bg-rose-500'
+              }`}
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>
+                {isRetryingWrong
+                  ? `Làm lại các câu còn sai (${progress.wrongIds.length})`
+                  : `Làm lại câu sai (${filteredQuestions.length})`}
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Empty state */}
       {filteredQuestions.length === 0 && (
         <div className="rounded-xl border border-slate-200 bg-white p-10 text-center dark:border-slate-800 dark:bg-slate-900">
@@ -507,7 +654,6 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               onMarkMastered={() => onMarkMastered(activeQuestion.id)}
               sequenceNumber={safeIndex + 1}
               totalInSet={filteredQuestions.length}
-              aiAvailable={aiAvailable}
               aiEnabled={progress.settings.aiEnabled}
             />
 
@@ -543,8 +689,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             </div>
           </div>
 
-          {/* Side question navigator */}
-          <aside className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:top-20">
+          {/* Side question navigator — shifts top cleanly when header auto-hides */}
+          <aside
+            className={`hidden lg:block rounded-xl border border-slate-200 bg-white p-4 transition-[top] duration-200 ease-out dark:border-slate-800 dark:bg-slate-900 lg:sticky lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto ${
+              headerHidden ? 'lg:top-4' : 'lg:top-20'
+            }`}
+          >
             <div className="mb-3 flex items-center justify-between text-xs">
               <span className="font-semibold text-slate-900 dark:text-slate-100">
                 Danh sách câu ({filteredQuestions.length})
@@ -554,7 +704,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               </span>
             </div>
 
-            <div className="grid max-h-[360px] grid-cols-6 gap-1.5 overflow-y-auto pr-1 lg:grid-cols-5">
+            <div className="grid max-h-[360px] grid-cols-5 gap-1.5 overflow-y-auto pr-1">
               {filteredQuestions.map((q, idx) => {
                 const chosen = sessionAnswers[q.id];
                 const isActive = idx === safeIndex;
@@ -615,6 +765,95 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               </div>
             </div>
           </aside>
+
+          {/* Compact mobile/tablet quick-jump button + slide-up sheet */}
+          <button
+            type="button"
+            onClick={() => setMobilePaletteOpen(true)}
+            className="fixed bottom-4 right-4 z-30 inline-flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white/95 px-3.5 text-xs font-semibold text-slate-900 shadow-md backdrop-blur-sm transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/95 dark:text-slate-100 lg:hidden no-print tabular-nums"
+          >
+            <List className="h-4 w-4 text-sky-700 dark:text-sky-400" />
+            <span>
+              Danh sách câu ({safeIndex + 1}/{filteredQuestions.length})
+            </span>
+          </button>
+
+          {mobilePaletteOpen && (
+            <div
+              className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 backdrop-blur-[1px] lg:hidden no-print"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Danh sách câu hỏi"
+              onClick={() => setMobilePaletteOpen(false)}
+            >
+              <div
+                className="w-full max-w-lg rounded-t-2xl border-t border-slate-200 bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+                    Danh sách câu ({safeIndex + 1}/{filteredQuestions.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setMobilePaletteOpen(false)}
+                    aria-label="Đóng danh sách câu"
+                    className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <div className="grid max-h-[50vh] grid-cols-6 gap-1.5 overflow-y-auto pr-1 sm:grid-cols-8">
+                  {filteredQuestions.map((q, idx) => {
+                    const chosen = sessionAnswers[q.id];
+                    const isActive = idx === safeIndex;
+                    const isBookmarked = progress.bookmarks.includes(q.id);
+                    let cls =
+                      'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300';
+
+                    if (chosen !== undefined && q.correctIndex !== null) {
+                      cls =
+                        chosen === q.correctIndex
+                          ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                          : 'border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-700 dark:bg-rose-950/60 dark:text-rose-300';
+                    } else if (q.missingImage) {
+                      cls =
+                        'border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-700 dark:bg-amber-950/50 dark:text-amber-300';
+                    } else if (progress.stats[q.id]?.attempts) {
+                      cls = progress.wrongIds.includes(q.id)
+                        ? 'border-rose-200 bg-rose-50/70 text-rose-700 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-300'
+                        : 'border-sky-200 bg-sky-50/70 text-sky-800 dark:border-sky-800 dark:bg-sky-950/30 dark:text-sky-300';
+                    }
+
+                    if (isActive) {
+                      cls += ' ring-2 ring-sky-600 ring-offset-1 dark:ring-sky-400 dark:ring-offset-slate-900';
+                    }
+
+                    return (
+                      <button
+                        key={q.id}
+                        type="button"
+                        onClick={() => {
+                          setCurrentIndex(idx);
+                          setMobilePaletteOpen(false);
+                        }}
+                        className={`relative flex h-10 items-center justify-center rounded-md border font-mono text-xs font-medium tabular-nums ${cls}`}
+                      >
+                        {q.id}
+                        {isBookmarked && (
+                          <span
+                            className="absolute right-0.5 top-0.5 h-1.5 w-1.5 rounded-full bg-amber-500"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -647,6 +886,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 onMarkMastered={() => onMarkMastered(q.id)}
                 sequenceNumber={idx + 1}
                 totalInSet={filteredQuestions.length}
+                aiEnabled={progress.settings.aiEnabled}
               />
             );
           })}
